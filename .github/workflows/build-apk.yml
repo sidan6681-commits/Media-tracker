@@ -32,6 +32,9 @@ jobs:
       - name: Add Android and sync
         run: (test -d android || npx cap add android) && npx cap sync android
 
+      - name: Generate Android App Icon
+        run: npm install -D @capacitor/assets sharp && node -e "const fs=require('fs'),path=require('path'),sharp=require('sharp');const dirs=['.','assets','www'];let src=null;for(const d of dirs){if(fs.existsSync(d)){const f=fs.readdirSync(d).find(x=>/\.(png|jpg|jpeg|webp)$/i.test(x));if(f){src=path.join(d,f);break;}}}if(!src){console.log('No icon image found');process.exit(0);}console.log('Using icon:',src);fs.mkdirSync('assets',{recursive:true});sharp(fs.readFileSync(src)).resize(760,760,{fit:'contain',background:'#ffffff'}).extend({top:132,bottom:132,left:132,right:132,background:'#ffffff'}).png().toFile('assets/icon-only.png').then(()=>console.log('Icon ready')).catch(e=>{console.error(e);process.exit(1);});" && (test -f assets/icon-only.png && npx capacitor-assets generate --android --iconBackgroundColor '#ffffff' --iconBackgroundColorDark '#ffffff' || true)
+
       - name: Build Debug APK
         run: cd android && chmod +x gradlew && ./gradlew assembleDebug
 
