@@ -979,8 +979,8 @@
         </button>
       </div>
 
-      <!-- Hidden File Input placed OUTSIDE the upload label to prevent click bubbling loops -->
-      <input id="posterInput" type="file" accept="image/*" class="hidden" />
+      <!-- Off-screen File Input placed OUTSIDE the upload label (no click bubbling, MIUI-safe) -->
+      <input id="posterInput" type="file" accept="image/*" class="sr-only-input" />
 
       <form id="entryForm" class="form-stack">
         <!-- Poster Upload Area -->
@@ -1134,11 +1134,12 @@
         } catch (_) {}
       }
 
-      <!-- Off-screen File Input placed OUTSIDE the upload label (no click bubbling, MIUI-safe) -->
-      <input id="posterInput" type="file" accept="image/*" class="sr-only-input" />
+      return { syncStatusBar, haptic, registerBackButton };
+    })();
 
-      <form id="entryForm" class="form-stack">
-<!-- ... existing code ... */
+    /* =========================================================================
+       STATE & PERSISTENCE CONFIGURATION
+       ========================================================================= */
     const DB_NAME = 'LavenderMediaTrackerDB';
     const DB_VERSION = 1;
     const STORE_NAME = 'entries';
@@ -1217,6 +1218,39 @@
     }
 
     themeToggleBtn.addEventListener('click', () => {
+      const current = rootEl.getAttribute('data-theme') || 'dark';
+      applyTheme(current === 'dark' ? 'light' : 'dark');
+      CapacitorBridge.haptic('light');
+    });
+
+    /* =========================================================================
+       INDEXEDDB + LOCALSTORAGE FALLBACK
+       ========================================================================= */
+    function openDB() {
+      return new Promise((resolve, reject) => {
+        if (!window.indexedDB) {
+          resolve(null);
+          return;
+        }
+        try {
+          const request = indexedDB.open(DB_NAME, DB_VERSION);
+          request.onupgradeneeded = (e) => {
+            const database = e.target.result;
+            if (!database.objectStoreNames.contains(STORE_NAME)) {
+              database.createObjectStore(STORE_NAME, { keyPath: 'id' });
+            }
+          };
+          request.onsuccess = (e) => {
+            db = e.target.result;
+            resolve(db);
+          };
+          request.onerror = (e) => reject(e.target.error);
+        } catch (err) {
+          reject(err);
+        }
+      });
+    }
+
     function readFallbackEntries() {
       try {
         return JSON.parse(localStorage.getItem(FALLBACK_STORAGE_KEY) || '[]');
@@ -1288,6 +1322,28 @@
       const parts = isoDate.split('-').map(Number);
       if (parts.length !== 3) return isoDate;
       const dateObj = new Date(parts[0], parts[1] - 1, parts[2]);
+      return dateObj.toLocaleDateString('en-US', {
+        month: 'short',
+        day: 'numeric',
+        year: 'numeric'
+      });
+    }
+
+    function showToast(message) {
+      toastEl.textContent = message;
+      toastEl.classList.add('show');
+      clearTimeout(showToast._timer);
+      showToast._timer = setTimeout(() => {
+        toastEl.classList.remove('show');
+      }, 2200);
+    }
+
+    function escapeHtml(str) {
+      const div = document.createElement('div');
+      div.textContent = str;
+      return div.innerHTML;
+    }
+
     // Lightweight ObjectURL -> Canvas compression with FileReader fallback for Android WebView
     function processPosterFile(file) {
       return new Promise((resolve, reject) => {
@@ -1638,7 +1694,6 @@
         formError.textContent = err.message || 'Could not load image.';
         formError.classList.remove('hidden');
       } finally {
-        // Reset input value so re-selecting the same image works cleanly
         posterInput.value = '';
       }
     });
