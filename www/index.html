@@ -1,0 +1,1558 @@
+
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <!-- Capacitor / Mobile Edge-to-Edge Viewport with Safe-Area Support -->
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+  />
+  <meta name="theme-color" id="metaThemeColor" content="#161422" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>Media Tracker</title>
+
+  <!-- Load Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Load Inter Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    /* =========================================================================
+       THEME VARIABLES: PASTEL LAVENDER (DARK & LIGHT MODES)
+       Never uses pure pitch black (#000000)
+       ========================================================================= */
+    :root {
+      --lavender-100: #f3e8ff;
+      --lavender-200: #e9d5ff;
+      --lavender-300: #d8b4fe;
+      --lavender-400: #c4b5fd;
+      --lavender-500: #b794f4;
+      --lavender-600: #9f7aea;
+
+      /* Safe Area Insets for Capacitor (Notch, Status Bar, Home Indicator) */
+      --sat: env(safe-area-inset-top, 0px);
+      --sab: env(safe-area-inset-bottom, 0px);
+      --sal: env(safe-area-inset-left, 0px);
+      --sar: env(safe-area-inset-right, 0px);
+
+      /* Default Dark Mode: Deep Twilight / Slate-Violet */
+      --bg-base: #161422;
+      --bg-glow-1: rgba(183, 148, 244, 0.14);
+      --bg-glow-2: rgba(196, 181, 253, 0.08);
+      --bg-surface: rgba(255, 255, 255, 0.06);
+      --bg-surface-hover: rgba(255, 255, 255, 0.1);
+      --bg-header: rgba(22, 20, 34, 0.82);
+      --bg-modal: #1e1a2e;
+      --bg-input: rgba(255, 255, 255, 0.05);
+
+      --border-subtle: rgba(216, 180, 254, 0.16);
+      --border-strong: rgba(216, 180, 254, 0.35);
+
+      --text-primary: #f5f3ff;
+      --text-secondary: #c4bed6;
+      --text-muted: #8e86a8;
+
+      --pill-active-bg: #d8b4fe;
+      --pill-active-text: #1c162b;
+      --pill-count-bg: rgba(255, 255, 255, 0.1);
+      --pill-active-count-bg: rgba(28, 22, 43, 0.14);
+
+      --shadow-card: 0 10px 28px -8px rgba(8, 6, 16, 0.55);
+      --shadow-fab: 0 10px 25px -4px rgba(183, 148, 244, 0.45);
+    }
+
+    [data-theme="light"] {
+      /* Light Mode: Airy Lavender-Tinted Mist */
+      --bg-base: #f5f2fc;
+      --bg-glow-1: rgba(196, 181, 253, 0.32);
+      --bg-glow-2: rgba(233, 213, 255, 0.4);
+      --bg-surface: rgba(255, 255, 255, 0.82);
+      --bg-surface-hover: rgba(255, 255, 255, 0.96);
+      --bg-header: rgba(245, 242, 252, 0.88);
+      --bg-modal: #ffffff;
+      --bg-input: rgba(245, 242, 252, 0.75);
+
+      --border-subtle: rgba(167, 139, 250, 0.24);
+      --border-strong: rgba(167, 139, 250, 0.55);
+
+      --text-primary: #1f1b2e;
+      --text-secondary: #524b6b;
+      --text-muted: #7c7496;
+
+      --pill-active-bg: #c4b5fd;
+      --pill-active-text: #1f1b2e;
+      --pill-count-bg: rgba(139, 92, 246, 0.1);
+      --pill-active-count-bg: rgba(31, 27, 46, 0.12);
+
+      --shadow-card: 0 10px 26px -8px rgba(109, 92, 166, 0.18);
+      --shadow-fab: 0 10px 24px -4px rgba(159, 122, 234, 0.45);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      -webkit-touch-callout: none;
+    }
+
+    html {
+      overscroll-behavior-y: none;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background-color: var(--bg-base);
+      background-image:
+        radial-gradient(circle at 15% 0%, var(--bg-glow-1) 0%, transparent 45%),
+        radial-gradient(circle at 85% 20%, var(--bg-glow-2) 0%, transparent 45%);
+      background-attachment: fixed;
+      color: var(--text-primary);
+      min-height: 100vh;
+      min-height: 100dvh;
+      margin: 0;
+      transition: background-color 0.28s ease, color 0.28s ease;
+      overflow-x: hidden;
+      overscroll-behavior-y: none;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    /* Allow text selection inside form inputs */
+    input, textarea {
+      user-select: text;
+      -webkit-user-select: text;
+    }
+
+    button {
+      touch-action: manipulation;
+    }
+
+    /* Hide scrollbars cleanly for horizontal filter rows */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* Safe-Area Aware Header & Main Spacing */
+    .safe-header-inner {
+      padding-top: calc(0.875rem + var(--sat));
+      padding-left: calc(1rem + var(--sal));
+      padding-right: calc(1rem + var(--sar));
+      padding-bottom: 0.75rem;
+    }
+
+    .safe-main {
+      padding-top: 1.25rem;
+      padding-left: calc(1rem + var(--sal));
+      padding-right: calc(1rem + var(--sar));
+      padding-bottom: calc(7rem + var(--sab));
+    }
+
+    .safe-fab {
+      bottom: calc(1.5rem + var(--sab));
+      right: calc(1.25rem + var(--sar));
+    }
+
+    .safe-modal-sheet {
+      padding-bottom: calc(1.5rem + var(--sab));
+    }
+
+    .safe-toast {
+      bottom: calc(6rem + var(--sab));
+    }
+
+    /* Glassmorphism surfaces */
+    .glass-header {
+      background: var(--bg-header);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--border-subtle);
+      transition: background-color 0.28s ease, border-color 0.28s ease;
+    }
+
+    .glass-surface {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      transition: all 0.2s ease;
+    }
+
+    .glass-surface:hover {
+      background: var(--bg-surface-hover);
+      border-color: var(--border-strong);
+    }
+
+    /* Search Input */
+    .search-input {
+      background: var(--bg-input);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-primary);
+      transition: all 0.2s ease;
+    }
+    .search-input::placeholder {
+      color: var(--text-muted);
+    }
+    .search-input:focus {
+      outline: none;
+      border-color: var(--lavender-300);
+      box-shadow: 0 0 0 3px rgba(216, 180, 254, 0.18);
+    }
+
+    /* Filter Pills */
+    .filter-pill {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-secondary);
+      transition: all 0.2s ease;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+    .filter-pill:hover {
+      border-color: var(--border-strong);
+      color: var(--text-primary);
+    }
+    .filter-pill.active {
+      background: var(--pill-active-bg);
+      border-color: var(--pill-active-bg);
+      color: var(--pill-active-text);
+      font-weight: 600;
+      box-shadow: 0 4px 14px -3px rgba(196, 181, 253, 0.45);
+    }
+
+    .filter-pill .count-badge {
+      background: var(--pill-count-bg);
+      color: var(--text-secondary);
+      transition: all 0.2s ease;
+    }
+    .filter-pill.active .count-badge {
+      background: var(--pill-active-count-bg);
+      color: var(--pill-active-text);
+    }
+
+    /* Type Filter Pills (secondary row) */
+    .type-pill {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-secondary);
+      transition: all 0.2s ease;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+    .type-pill:hover {
+      border-color: var(--border-strong);
+      color: var(--text-primary);
+    }
+    .type-pill.active {
+      background: rgba(216, 180, 254, 0.18);
+      border-color: var(--lavender-300);
+      color: var(--text-primary);
+      font-weight: 600;
+    }
+    [data-theme="light"] .type-pill.active {
+      background: rgba(196, 181, 253, 0.32);
+      border-color: var(--lavender-500);
+      color: #2e1d52;
+    }
+
+    /* =========================================================================
+       ADAPTIVE POSTER GRID
+       2 columns on mobile, up to 4 columns on desktop, dense packing
+       ========================================================================= */
+    .poster-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-auto-flow: dense;
+      gap: 0.875rem;
+    }
+
+    @media (min-width: 768px) {
+      .poster-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 1.125rem;
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .poster-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 1.25rem;
+      }
+    }
+
+    /* Media Card */
+    .media-card {
+      position: relative;
+      border-radius: 1.125rem;
+      overflow: hidden;
+      background-color: #231d36;
+      border: 1px solid var(--border-subtle);
+      box-shadow: var(--shadow-card);
+      cursor: pointer;
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.22s ease, box-shadow 0.22s ease;
+    }
+
+    .media-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--lavender-300);
+    }
+
+    .media-card:active {
+      transform: scale(0.98);
+    }
+
+    .media-card.vertical {
+      grid-column: span 1;
+      aspect-ratio: 2 / 3;
+    }
+
+    .media-card.horizontal {
+      grid-column: span 2;
+      aspect-ratio: 16 / 9;
+    }
+
+    .media-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.4s ease;
+      pointer-events: none;
+    }
+
+    .media-card:hover img {
+      transform: scale(1.03);
+    }
+
+    /* Smooth bottom dark gradient for crisp white text legibility */
+    .card-gradient {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        180deg,
+        rgba(18, 15, 29, 0.25) 0%,
+        rgba(18, 15, 29, 0.0) 35%,
+        rgba(18, 15, 29, 0.52) 70%,
+        rgba(14, 11, 24, 0.92) 100%
+      );
+      pointer-events: none;
+    }
+
+    /* Frosted Badges on Cards */
+    .status-badge {
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      background: rgba(20, 18, 32, 0.62);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+    }
+
+    .type-badge {
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      background: rgba(233, 213, 255, 0.22);
+      border: 1px solid rgba(233, 213, 255, 0.36);
+      color: #f5edff;
+      letter-spacing: 0.05em;
+    }
+
+    /* Floating Action Button (+) */
+    .fab-btn {
+      background: linear-gradient(135deg, #e9d5ff 0%, #c4b5fd 50%, #a78bfa 100%);
+      color: #1c152e;
+      box-shadow: var(--shadow-fab);
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease;
+    }
+    .fab-btn:hover {
+      transform: scale(1.06);
+      box-shadow: 0 14px 30px -4px rgba(183, 148, 244, 0.6);
+    }
+    .fab-btn:active {
+      transform: scale(0.94);
+    }
+
+    /* Modal Backdrop & Sheet */
+    .modal-backdrop {
+      background: rgba(12, 10, 22, 0.68);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.22s ease;
+    }
+    .modal-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .modal-sheet {
+      background: var(--bg-modal);
+      border: 1px solid var(--border-subtle);
+      box-shadow: 0 24px 48px -12px rgba(0, 0, 0, 0.5);
+      transform: translateY(20px) scale(0.97);
+      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .modal-backdrop.open .modal-sheet {
+      transform: translateY(0) scale(1);
+    }
+
+    /* Modal Form Inputs */
+    .modal-input {
+      background: var(--bg-input);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-primary);
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .modal-input:focus {
+      outline: none;
+      border-color: var(--lavender-300);
+      box-shadow: 0 0 0 3px rgba(216, 180, 254, 0.18);
+    }
+
+    /* Primary Lavender Button */
+    .btn-lavender {
+      background: linear-gradient(135deg, #d8b4fe 0%, #c4b5fd 100%);
+      color: #1c152e;
+      font-weight: 600;
+      transition: all 0.2s ease;
+    }
+    .btn-lavender:hover {
+      filter: brightness(1.05);
+      box-shadow: 0 6px 18px -4px rgba(196, 181, 253, 0.5);
+    }
+    .btn-lavender:active {
+      transform: scale(0.98);
+    }
+
+    /* Upload Dropzone */
+    .upload-zone {
+      border: 1.5px dashed var(--border-strong);
+      background: var(--bg-input);
+      transition: all 0.2s ease;
+    }
+    .upload-zone.dragover {
+      border-color: var(--lavender-300);
+      background: rgba(216, 180, 254, 0.12);
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-purple-300 selection:text-purple-950">
+
+  <!-- =========================================================================
+       STICKY MINIMAL HEADER (NO LOGO, NO TITLE, NO SUBTITLE)
+       ========================================================================= -->
+  <header class="glass-header sticky top-0 z-30">
+    <div class="max-w-5xl mx-auto safe-header-inner space-y-3">
+
+      <!-- Top Utility Row: Dark/Light Toggle (Left) + Tracked Count Badge (Right) -->
+      <div class="flex items-center justify-between">
+        <button
+          id="themeToggleBtn"
+          type="button"
+          aria-label="Toggle dark and light mode"
+          class="glass-surface w-10 h-10 rounded-full flex items-center justify-center text-[var(--text-primary)] active:scale-95"
+        >
+          <span id="themeIcon" class="flex items-center justify-center"></span>
+        </button>
+
+        <div class="glass-surface px-3.5 py-1.5 rounded-full flex items-center gap-1.5 text-xs font-medium">
+          <span id="trackedCount" class="font-bold text-[var(--lavender-400)]">0</span>
+          <span class="text-[var(--text-secondary)]">tracked</span>
+        </div>
+      </div>
+
+      <!-- Search Bar -->
+      <div class="relative">
+        <svg class="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-[var(--text-muted)] pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <circle cx="11" cy="11" r="8"></circle>
+          <path stroke-linecap="round" d="M21 21l-4.35-4.35"></path>
+        </svg>
+        <input
+          id="searchInput"
+          type="text"
+          placeholder="Search titles..."
+          autocomplete="off"
+          class="search-input w-full pl-10 pr-9 py-2.5 rounded-2xl text-sm"
+        />
+        <button
+          id="clearSearchBtn"
+          type="button"
+          aria-label="Clear search"
+          class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-[var(--text-muted)] hover:text-[var(--text-primary)] p-1"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Status Filter Pills (Horizontally Scrollable) -->
+      <div id="statusFilters" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-0.5">
+        <button type="button" data-status="All" class="filter-pill active px-3.5 py-1.5 rounded-full text-xs flex items-center gap-2">
+          <span>All</span>
+          <span id="count-All" class="count-badge px-1.5 py-0.5 rounded-full text-[11px] font-semibold">0</span>
+        </button>
+        <button type="button" data-status="Watching" class="filter-pill px-3.5 py-1.5 rounded-full text-xs flex items-center gap-2">
+          <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+          <span>Watching</span>
+          <span id="count-Watching" class="count-badge px-1.5 py-0.5 rounded-full text-[11px] font-semibold">0</span>
+        </button>
+        <button type="button" data-status="Dropped" class="filter-pill px-3.5 py-1.5 rounded-full text-xs flex items-center gap-2">
+          <span class="w-2 h-2 rounded-full bg-rose-400"></span>
+          <span>Dropped</span>
+          <span id="count-Dropped" class="count-badge px-1.5 py-0.5 rounded-full text-[11px] font-semibold">0</span>
+        </button>
+        <button type="button" data-status="Completed" class="filter-pill px-3.5 py-1.5 rounded-full text-xs flex items-center gap-2">
+          <span class="w-2 h-2 rounded-full bg-purple-300"></span>
+          <span>Completed</span>
+          <span id="count-Completed" class="count-badge px-1.5 py-0.5 rounded-full text-[11px] font-semibold">0</span>
+        </button>
+      </div>
+
+      <!-- Type Filter Pills -->
+      <div id="typeFilters" class="flex items-center gap-2 overflow-x-auto no-scrollbar">
+        <button type="button" data-type="All Types" class="type-pill active px-3.5 py-1.5 rounded-full text-xs">All Types</button>
+        <button type="button" data-type="Movie" class="type-pill px-3.5 py-1.5 rounded-full text-xs">Movie</button>
+        <button type="button" data-type="Anime" class="type-pill px-3.5 py-1.5 rounded-full text-xs">Anime</button>
+        <button type="button" data-type="Series" class="type-pill px-3.5 py-1.5 rounded-full text-xs">Series</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- =========================================================================
+       MAIN POSTER GRID CONTAINER
+       ========================================================================= -->
+  <main class="max-w-5xl mx-auto safe-main">
+    <div id="posterGrid" class="poster-grid"></div>
+
+    <!-- Clean Empty State -->
+    <div id="emptyState" class="hidden flex-col items-center justify-center text-center py-20 px-6">
+      <div class="w-16 h-16 rounded-2xl glass-surface flex items-center justify-center mb-4 text-[var(--lavender-300)]">
+        <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+          <rect x="2" y="4" width="20" height="16" rx="3" />
+          <path stroke-linecap="round" stroke-linejoin="round" d="M10 9l5 3-5 3V9z" />
+        </svg>
+      </div>
+      <h3 id="emptyTitle" class="text-base font-semibold text-[var(--text-primary)] mb-1">No titles tracked yet</h3>
+      <p id="emptySubtitle" class="text-xs text-[var(--text-muted)] max-w-xs">
+        Tap the + button below to add your first movie, anime, or series.
+      </p>
+    </div>
+  </main>
+
+  <!-- =========================================================================
+       FLOATING "+" BUTTON (BOTTOM-RIGHT, SAFE-AREA AWARE)
+       ========================================================================= -->
+  <button
+    id="addFabBtn"
+    type="button"
+    aria-label="Add new title"
+    class="fab-btn safe-fab fixed z-30 w-14 h-14 rounded-full flex items-center justify-center"
+  >
+    <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
+    </svg>
+  </button>
+
+  <!-- =========================================================================
+       ADD / EDIT MODAL (DELETE OPTION ONLY APPEARS IN EDIT MODE)
+       ========================================================================= -->
+  <div id="entryModal" class="modal-backdrop fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="modal-sheet safe-modal-sheet w-full sm:max-w-md rounded-t-3xl sm:rounded-3xl max-h-[92vh] overflow-y-auto no-scrollbar p-5 sm:p-6">
+
+      <!-- Modal Header -->
+      <div class="flex items-center justify-between mb-5">
+        <h2 id="modalTitle" class="text-lg font-semibold text-[var(--text-primary)]">Add Title</h2>
+        <button
+          id="closeModalBtn"
+          type="button"
+          aria-label="Close modal"
+          class="w-9 h-9 rounded-full glass-surface flex items-center justify-center text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Form -->
+      <form id="entryForm" class="space-y-4">
+        <input type="hidden" id="entryId" />
+
+        <!-- Poster Upload Area -->
+        <div>
+          <label class="block text-xs font-medium text-[var(--text-secondary)] mb-1.5">Poster Image</label>
+          <div
+            id="uploadZone"
+            class="upload-zone relative rounded-2xl overflow-hidden cursor-pointer flex flex-col items-center justify-center min-h-[156px] text-center p-4"
+          >
+            <input id="posterInput" type="file" accept="image/*" class="hidden" />
+            <img id="posterPreview" alt="Poster preview" class="hidden w-full max-h-56 object-contain rounded-xl" />
+            <div id="uploadPlaceholder" class="flex flex-col items-center gap-2 py-3">
+              <div class="w-11 h-11 rounded-full bg-[rgba(216,180,254,0.14)] text-[var(--lavender-300)] flex items-center justify-center">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5m-13.5-9L12 3m0 0l4.5 4.5M12 3v13.5" />
+                </svg>
+              </div>
+              <p class="text-xs font-medium text-[var(--text-primary)]">Tap to upload poster</p>
+              <p class="text-[11px] text-[var(--text-muted)]">Auto-detects vertical (2:3) or horizontal (16:9)</p>
+            </div>
+            <div id="changePosterBadge" class="hidden absolute bottom-2.5 right-2.5 px-2.5 py-1 rounded-full text-[11px] font-medium bg-black/65 text-white backdrop-blur-md">
+              Change
+            </div>
+          </div>
+        </div>
+
+        <!-- Orientation Override -->
+        <div>
+          <div class="flex items-center justify-between mb-1.5">
+            <label class="text-xs font-medium text-[var(--text-secondary)]">Card Layout</label>
+            <span id="detectedHint" class="text-[11px] text-[var(--lavender-400)]">Auto-detect</span>
+          </div>
+          <div class="grid grid-cols-3 gap-2" id="orientationPills">
+            <button type="button" data-orientation="auto" class="type-pill active py-2 rounded-xl text-xs text-center">Auto</button>
+            <button type="button" data-orientation="vertical" class="type-pill py-2 rounded-xl text-xs text-center">Vertical 2:3</button>
+            <button type="button" data-orientation="horizontal" class="type-pill py-2 rounded-xl text-xs text-center">Horizontal 16:9</button>
+          </div>
+        </div>
+
+        <!-- Title Input -->
+        <div>
+          <label for="titleInput" class="block text-xs font-medium text-[var(--text-secondary)] mb-1.5">Title</label>
+          <input
+            id="titleInput"
+            type="text"
+            required
+            placeholder="e.g., Dune, Attack on Titan..."
+            class="modal-input w-full px-3.5 py-2.5 rounded-xl text-sm"
+          />
+        </div>
+
+        <!-- Type Selector Pills -->
+        <div>
+          <label class="block text-xs font-medium text-[var(--text-secondary)] mb-1.5">Type</label>
+          <div class="grid grid-cols-3 gap-2" id="modalTypePills">
+            <button type="button" data-value="Movie" class="type-pill active py-2 rounded-xl text-xs text-center">Movie</button>
+            <button type="button" data-value="Anime" class="type-pill py-2 rounded-xl text-xs text-center">Anime</button>
+            <button type="button" data-value="Series" class="type-pill py-2 rounded-xl text-xs text-center">Series</button>
+          </div>
+        </div>
+
+        <!-- Status Selector Pills -->
+        <div>
+          <label class="block text-xs font-medium text-[var(--text-secondary)] mb-1.5">Status</label>
+          <div class="grid grid-cols-3 gap-2" id="modalStatusPills">
+            <button type="button" data-value="Watching" class="type-pill active py-2 rounded-xl text-xs flex items-center justify-center gap-1.5">
+              <span class="w-2 h-2 rounded-full bg-emerald-400"></span>Watching
+            </button>
+            <button type="button" data-value="Completed" class="type-pill py-2 rounded-xl text-xs flex items-center justify-center gap-1.5">
+              <span class="w-2 h-2 rounded-full bg-purple-300"></span>Completed
+            </button>
+            <button type="button" data-value="Dropped" class="type-pill py-2 rounded-xl text-xs flex items-center justify-center gap-1.5">
+              <span class="w-2 h-2 rounded-full bg-rose-400"></span>Dropped
+            </button>
+          </div>
+        </div>
+
+        <!-- Started Date -->
+        <div>
+          <label for="dateInput" class="block text-xs font-medium text-[var(--text-secondary)] mb-1.5">Started Date</label>
+          <input
+            id="dateInput"
+            type="date"
+            required
+            class="modal-input w-full px-3.5 py-2.5 rounded-xl text-sm"
+          />
+        </div>
+
+        <!-- Validation Message -->
+        <p id="formError" class="hidden text-xs text-rose-400 font-medium"></p>
+
+        <!-- Action Buttons -->
+        <div class="pt-2 space-y-2.5">
+          <button
+            id="saveBtn"
+            type="submit"
+            class="btn-lavender w-full py-3 rounded-2xl text-sm shadow-sm"
+          >
+            Add Entry
+          </button>
+
+          <!-- Delete Section: ONLY visible in Edit Mode -->
+          <div id="deleteSection" class="hidden pt-1">
+            <!-- Initial Delete Trigger -->
+            <button
+              id="deleteTriggerBtn"
+              type="button"
+              class="w-full py-2.5 rounded-2xl text-xs font-semibold text-rose-400 bg-rose-500/10 border border-rose-400/20 hover:bg-rose-500/15 transition flex items-center justify-center gap-2"
+            >
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+              </svg>
+              <span>Delete Entry</span>
+            </button>
+
+            <!-- Inline Two-Step Confirmation (No alert/confirm) -->
+            <div id="deleteConfirmBox" class="hidden p-3 rounded-2xl bg-rose-500/10 border border-rose-400/30 space-y-2.5">
+              <p class="text-xs text-center text-[var(--text-primary)] font-medium">Remove this title permanently?</p>
+              <div class="grid grid-cols-2 gap-2">
+                <button
+                  id="cancelDeleteBtn"
+                  type="button"
+                  class="py-2 rounded-xl text-xs font-medium glass-surface text-[var(--text-secondary)]"
+                >
+                  Cancel
+                </button>
+                <button
+                  id="confirmDeleteBtn"
+                  type="button"
+                  class="py-2 rounded-xl text-xs font-semibold bg-rose-500 text-white hover:bg-rose-600 transition"
+                >
+                  Yes, Delete
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Subtle Toast Notification -->
+  <div
+    id="toast"
+    class="safe-toast fixed left-1/2 -translate-x-1/2 z-50 px-4 py-2 rounded-full text-xs font-medium glass-surface text-[var(--text-primary)] shadow-lg opacity-0 pointer-events-none transition-all duration-300 translate-y-2"
+  ></div>
+
+  <script>
+    /* =========================================================================
+       CAPACITOR NATIVE BRIDGE (SAFE, ZERO-DEPENDENCY RUNTIME DETECTION)
+       Works seamlessly inside Capacitor (Android/iOS) AND regular browsers.
+       Optional Capacitor plugins supported automatically if installed:
+         - @capacitor/status-bar
+         - @capacitor/app
+         - @capacitor/haptics
+         - @capacitor/camera
+         - @capacitor/splash-screen
+       ========================================================================= */
+    const CapacitorBridge = (() => {
+      const cap = window.Capacitor || null;
+      const plugins = (cap && cap.Plugins) ? cap.Plugins : {};
+      const isNative = !!(
+        cap &&
+        typeof cap.isNativePlatform === 'function' &&
+        cap.isNativePlatform()
+      );
+
+      // Sync native StatusBar color & icon contrast with current theme
+      async function syncStatusBar(theme) {
+        const bgColor = theme === 'dark' ? '#161422' : '#f5f2fc';
+        const metaTheme = document.getElementById('metaThemeColor');
+        if (metaTheme) metaTheme.setAttribute('content', bgColor);
+
+        if (!isNative || !plugins.StatusBar) return;
+        try {
+          // DARK style = light status bar icons (for dark backgrounds)
+          // LIGHT style = dark status bar icons (for light backgrounds)
+          await plugins.StatusBar.setStyle({
+            style: theme === 'dark' ? 'DARK' : 'LIGHT'
+          });
+          if (typeof plugins.StatusBar.setBackgroundColor === 'function') {
+            await plugins.StatusBar.setBackgroundColor({ color: bgColor });
+          }
+        } catch (err) {
+          console.warn('Capacitor StatusBar sync skipped:', err);
+        }
+      }
+
+      // Subtle haptic feedback on key user actions
+      async function haptic(type = 'light') {
+        try {
+          if (isNative && plugins.Haptics) {
+            if (type === 'success' && typeof plugins.Haptics.notification === 'function') {
+              await plugins.Haptics.notification({ type: 'SUCCESS' });
+            } else if (typeof plugins.Haptics.impact === 'function') {
+              const style = type === 'medium' ? 'MEDIUM' : 'LIGHT';
+              await plugins.Haptics.impact({ style });
+            }
+          } else if (navigator.vibrate) {
+            navigator.vibrate(type === 'medium' ? 18 : 10);
+          }
+        } catch (_) {
+          // Ignore haptic errors on unsupported devices
+        }
+      }
+
+      // Hide Capacitor SplashScreen once data has rendered
+      async function hideSplash() {
+        if (!isNative || !plugins.SplashScreen) return;
+        try {
+          await plugins.SplashScreen.hide();
+        } catch (_) {
+          // Ignore if splash screen already hidden
+        }
+      }
+
+      // Native photo gallery picker via @capacitor/camera (if installed)
+      // Returns { status: 'picked', dataUrl } | { status: 'cancelled' } | { status: 'fallback' }
+      async function pickNativePhoto() {
+        if (!isNative || !plugins.Camera || typeof plugins.Camera.getPhoto !== 'function') {
+          return { status: 'fallback' };
+        }
+        try {
+          const photo = await plugins.Camera.getPhoto({
+            quality: 85,
+            allowEditing: false,
+            resultType: 'dataUrl',
+            source: 'PHOTOS'
+          });
+          if (photo && photo.dataUrl) {
+            return { status: 'picked', dataUrl: photo.dataUrl };
+          }
+          return { status: 'cancelled' };
+        } catch (err) {
+          const msg = String(err && err.message ? err.message : err).toLowerCase();
+          if (msg.includes('cancel') || msg.includes('denied')) {
+            return { status: 'cancelled' };
+          }
+          return { status: 'fallback' };
+        }
+      }
+
+      // Handle Android Hardware Back Button cleanly
+      function registerBackButton(handler) {
+        if (!isNative || !plugins.App || typeof plugins.App.addListener !== 'function') return;
+        try {
+          plugins.App.addListener('backButton', (info) => {
+            handler(info, () => {
+              if (typeof plugins.App.exitApp === 'function') {
+                plugins.App.exitApp();
+              }
+            });
+          });
+        } catch (err) {
+          console.warn('Capacitor backButton listener skipped:', err);
+        }
+      }
+
+      return {
+        isNative,
+        syncStatusBar,
+        haptic,
+        hideSplash,
+        pickNativePhoto,
+        registerBackButton
+      };
+    })();
+
+    /* =========================================================================
+       STATE & INDEXEDDB CONFIGURATION
+       ========================================================================= */
+    const DB_NAME = 'LavenderMediaTrackerDB';
+    const DB_VERSION = 1;
+    const STORE_NAME = 'entries';
+
+    let db = null;
+    let allEntries = [];
+    let currentStatusFilter = 'All';
+    let currentTypeFilter = 'All Types';
+    let currentSearch = '';
+    let lastBackPressTime = 0;
+
+    // Modal working state
+    let editingId = null;
+    let selectedType = 'Movie';
+    let selectedStatus = 'Watching';
+    let selectedOrientation = 'auto'; // 'auto' | 'vertical' | 'horizontal'
+    let detectedOrientation = 'vertical';
+    let currentPosterDataUrl = '';
+
+    /* =========================================================================
+       DOM REFERENCES
+       ========================================================================= */
+    const rootEl = document.documentElement;
+    const themeToggleBtn = document.getElementById('themeToggleBtn');
+    const themeIcon = document.getElementById('themeIcon');
+    const trackedCountEl = document.getElementById('trackedCount');
+    const searchInput = document.getElementById('searchInput');
+    const clearSearchBtn = document.getElementById('clearSearchBtn');
+    const statusFiltersEl = document.getElementById('statusFilters');
+    const typeFiltersEl = document.getElementById('typeFilters');
+    const posterGrid = document.getElementById('posterGrid');
+    const emptyState = document.getElementById('emptyState');
+    const emptyTitle = document.getElementById('emptyTitle');
+    const emptySubtitle = document.getElementById('emptySubtitle');
+
+    const addFabBtn = document.getElementById('addFabBtn');
+    const entryModal = document.getElementById('entryModal');
+    const closeModalBtn = document.getElementById('closeModalBtn');
+    const modalTitle = document.getElementById('modalTitle');
+    const entryForm = document.getElementById('entryForm');
+    const titleInput = document.getElementById('titleInput');
+    const dateInput = document.getElementById('dateInput');
+    const uploadZone = document.getElementById('uploadZone');
+    const posterInput = document.getElementById('posterInput');
+    const posterPreview = document.getElementById('posterPreview');
+    const uploadPlaceholder = document.getElementById('uploadPlaceholder');
+    const changePosterBadge = document.getElementById('changePosterBadge');
+    const detectedHint = document.getElementById('detectedHint');
+    const orientationPills = document.getElementById('orientationPills');
+    const modalTypePills = document.getElementById('modalTypePills');
+    const modalStatusPills = document.getElementById('modalStatusPills');
+    const formError = document.getElementById('formError');
+    const saveBtn = document.getElementById('saveBtn');
+
+    const deleteSection = document.getElementById('deleteSection');
+    const deleteTriggerBtn = document.getElementById('deleteTriggerBtn');
+    const deleteConfirmBox = document.getElementById('deleteConfirmBox');
+    const cancelDeleteBtn = document.getElementById('cancelDeleteBtn');
+    const confirmDeleteBtn = document.getElementById('confirmDeleteBtn');
+    const toastEl = document.getElementById('toast');
+
+    /* =========================================================================
+       THEME MANAGEMENT (DARK & LIGHT MODE + CAPACITOR STATUS BAR SYNC)
+       ========================================================================= */
+    const SUN_SVG = `<svg class="w-[18px] h-[18px]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path stroke-linecap="round" d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>`;
+    const MOON_SVG = `<svg class="w-[18px] h-[18px]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>`;
+
+    function applyTheme(theme) {
+      rootEl.setAttribute('data-theme', theme);
+      try {
+        localStorage.setItem('lavender-tracker-theme', theme);
+      } catch (_) {}
+      themeIcon.innerHTML = theme === 'dark' ? SUN_SVG : MOON_SVG;
+      CapacitorBridge.syncStatusBar(theme);
+    }
+
+    function initTheme() {
+      let saved = 'dark';
+      try {
+        saved = localStorage.getItem('lavender-tracker-theme') || 'dark';
+      } catch (_) {}
+      applyTheme(saved);
+    }
+
+    themeToggleBtn.addEventListener('click', () => {
+      const current = rootEl.getAttribute('data-theme') || 'dark';
+      applyTheme(current === 'dark' ? 'light' : 'dark');
+      CapacitorBridge.haptic('light');
+    });
+
+    /* =========================================================================
+       INDEXEDDB HELPERS (OFFLINE-FIRST LOCAL STORAGE FOR CAPACITOR)
+       ========================================================================= */
+    function openDB() {
+      return new Promise((resolve, reject) => {
+        const request = indexedDB.open(DB_NAME, DB_VERSION);
+        request.onupgradeneeded = (e) => {
+          const database = e.target.result;
+          if (!database.objectStoreNames.contains(STORE_NAME)) {
+            database.createObjectStore(STORE_NAME, { keyPath: 'id' });
+          }
+        };
+        request.onsuccess = (e) => {
+          db = e.target.result;
+          resolve(db);
+        };
+        request.onerror = (e) => reject(e.target.error);
+      });
+    }
+
+    function dbGetAll() {
+      return new Promise((resolve, reject) => {
+        const tx = db.transaction(STORE_NAME, 'readonly');
+        const store = tx.objectStore(STORE_NAME);
+        const req = store.getAll();
+        req.onsuccess = () => resolve(req.result || []);
+        req.onerror = () => reject(req.error);
+      });
+    }
+
+    function dbPut(entry) {
+      return new Promise((resolve, reject) => {
+        const tx = db.transaction(STORE_NAME, 'readwrite');
+        const store = tx.objectStore(STORE_NAME);
+        const req = store.put(entry);
+        req.onsuccess = () => resolve();
+        req.onerror = () => reject(req.error);
+      });
+    }
+
+    function dbDelete(id) {
+      return new Promise((resolve, reject) => {
+        const tx = db.transaction(STORE_NAME, 'readwrite');
+        const store = tx.objectStore(STORE_NAME);
+        const req = store.delete(id);
+        req.onsuccess = () => resolve();
+        req.onerror = () => reject(req.error);
+      });
+    }
+
+    /* =========================================================================
+       UTILITIES & IMAGE PROCESSING
+       ========================================================================= */
+    function getTodayISO() {
+      const now = new Date();
+      const y = now.getFullYear();
+      const m = String(now.getMonth() + 1).padStart(2, '0');
+      const d = String(now.getDate()).padStart(2, '0');
+      return `${y}-${m}-${d}`;
+    }
+
+    function formatDisplayDate(isoDate) {
+      if (!isoDate) return '';
+      const [y, m, d] = isoDate.split('-').map(Number);
+      const dateObj = new Date(y, m - 1, d);
+      return dateObj.toLocaleDateString('en-US', {
+        month: 'short',
+        day: 'numeric',
+        year: 'numeric'
+      });
+    }
+
+    function showToast(message) {
+      toastEl.textContent = message;
+      toastEl.classList.remove('opacity-0', 'translate-y-2');
+      toastEl.classList.add('opacity-100', 'translate-y-0');
+      clearTimeout(showToast._timer);
+      showToast._timer = setTimeout(() => {
+        toastEl.classList.add('opacity-0', 'translate-y-2');
+        toastEl.classList.remove('opacity-100', 'translate-y-0');
+      }, 2200);
+    }
+
+    function escapeHtml(str) {
+      const div = document.createElement('div');
+      div.textContent = str;
+      return div.innerHTML;
+    }
+
+    // Compress any image Data URL via Canvas and auto-detect orientation
+    function processImageDataUrl(rawDataUrl) {
+      return new Promise((resolve, reject) => {
+        const img = new Image();
+        img.onload = () => {
+          const orientation = img.naturalWidth > img.naturalHeight ? 'horizontal' : 'vertical';
+          const maxDim = 960;
+          let width = img.naturalWidth;
+          let height = img.naturalHeight;
+
+          if (width > maxDim || height > maxDim) {
+            if (width > height) {
+              height = Math.round((height * maxDim) / width);
+              width = maxDim;
+            } else {
+              width = Math.round((width * maxDim) / height);
+              height = maxDim;
+            }
+          }
+
+          const canvas = document.createElement('canvas');
+          canvas.width = width;
+          canvas.height = height;
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, width, height);
+
+          const dataUrl = canvas.toDataURL('image/jpeg', 0.84);
+          resolve({ dataUrl, orientation });
+        };
+        img.onerror = () => reject(new Error('Could not read image.'));
+        img.src = rawDataUrl;
+      });
+    }
+
+    function processPosterFile(file) {
+      return new Promise((resolve, reject) => {
+        if (!file || !file.type.startsWith('image/')) {
+          reject(new Error('Please select a valid image file.'));
+          return;
+        }
+        const reader = new FileReader();
+        reader.onload = async (e) => {
+          try {
+            const result = await processImageDataUrl(e.target.result);
+            resolve(result);
+          } catch (err) {
+            reject(err);
+          }
+        };
+        reader.onerror = () => reject(new Error('Failed to load file.'));
+        reader.readAsDataURL(file);
+      });
+    }
+
+    /* =========================================================================
+       RENDERING CARDS & COUNTS
+       ========================================================================= */
+    function updateCounts() {
+      const counts = {
+        All: allEntries.length,
+        Watching: 0,
+        Dropped: 0,
+        Completed: 0
+      };
+      allEntries.forEach((item) => {
+        if (counts[item.status] !== undefined) {
+          counts[item.status]++;
+        }
+      });
+
+      trackedCountEl.textContent = counts.All;
+      document.getElementById('count-All').textContent = counts.All;
+      document.getElementById('count-Watching').textContent = counts.Watching;
+      document.getElementById('count-Dropped').textContent = counts.Dropped;
+      document.getElementById('count-Completed').textContent = counts.Completed;
+    }
+
+    function getStatusDotClass(status) {
+      if (status === 'Watching') return 'bg-emerald-400';
+      if (status === 'Dropped') return 'bg-rose-400';
+      return 'bg-purple-300'; // Completed
+    }
+
+    function renderGrid() {
+      updateCounts();
+
+      const filtered = allEntries
+        .filter((item) => {
+          const matchesStatus = currentStatusFilter === 'All' || item.status === currentStatusFilter;
+          const matchesType = currentTypeFilter === 'All Types' || item.type === currentTypeFilter;
+          const matchesSearch =
+            !currentSearch ||
+            item.title.toLowerCase().includes(currentSearch.toLowerCase());
+          return matchesStatus && matchesType && matchesSearch;
+        })
+        .sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+
+      posterGrid.innerHTML = '';
+
+      if (filtered.length === 0) {
+        emptyState.classList.remove('hidden');
+        emptyState.classList.add('flex');
+        if (allEntries.length === 0) {
+          emptyTitle.textContent = 'No titles tracked yet';
+          emptySubtitle.textContent = 'Tap the + button below to add your first movie, anime, or series.';
+        } else {
+          emptyTitle.textContent = 'No matching titles';
+          emptySubtitle.textContent = 'Try adjusting your search or filter selection.';
+        }
+        return;
+      }
+
+      emptyState.classList.add('hidden');
+      emptyState.classList.remove('flex');
+
+      filtered.forEach((item) => {
+        const orientation =
+          item.orientationOverride && item.orientationOverride !== 'auto'
+            ? item.orientationOverride
+            : item.detectedOrientation || 'vertical';
+
+        const card = document.createElement('article');
+        card.className = `media-card ${orientation}`;
+        card.setAttribute('role', 'button');
+        card.setAttribute('tabindex', '0');
+        card.setAttribute('aria-label', `Edit ${item.title}`);
+
+        const dotClass = getStatusDotClass(item.status);
+        const formattedDate = formatDisplayDate(item.startedDate);
+
+        // Clean preview card: NO delete/trash/bin icon on the card
+        card.innerHTML = `
+          ${
+            item.poster
+              ? `<img src="${item.poster}" alt="${escapeHtml(item.title)}" loading="lazy" />`
+              : `<div class="w-full h-full flex items-center justify-center bg-gradient-to-br from-[#2d2547] to-[#1b162c] text-purple-300/40">
+                   <svg class="w-12 h-12" fill="none" stroke="currentColor" stroke-width="1.4" viewBox="0 0 24 24">
+                     <rect x="2" y="4" width="20" height="16" rx="3" />
+                     <path stroke-linecap="round" stroke-linejoin="round" d="M10 9l5 3-5 3V9z" />
+                   </svg>
+                 </div>`
+          }
+          <div class="card-gradient"></div>
+
+          <!-- Top Badges Row -->
+          <div class="absolute top-2.5 left-2.5 right-2.5 flex items-center justify-between gap-2 pointer-events-none">
+            <span class="status-badge px-2.5 py-1 rounded-full text-[11px] font-medium flex items-center gap-1.5">
+              <span class="w-1.5 h-1.5 rounded-full ${dotClass}"></span>
+              <span>${escapeHtml(item.status)}</span>
+            </span>
+            <span class="type-badge px-2.5 py-1 rounded-full text-[10px] font-semibold uppercase">
+              ${escapeHtml(item.type)}
+            </span>
+          </div>
+
+          <!-- Bottom Title & Date -->
+          <div class="absolute bottom-3 left-3 right-3 pointer-events-none">
+            <h3 class="text-white font-bold text-sm sm:text-[15px] leading-snug line-clamp-2 drop-shadow-sm">
+              ${escapeHtml(item.title)}
+            </h3>
+            <div class="flex items-center gap-1.5 mt-1 text-white/75 text-[11px]">
+              <svg class="w-3.5 h-3.5 shrink-0 opacity-80" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <rect x="3" y="4" width="18" height="18" rx="2" />
+                <path stroke-linecap="round" d="M16 2v4M8 2v4M3 10h18" />
+              </svg>
+              <span>Started ${escapeHtml(formattedDate)}</span>
+            </div>
+          </div>
+        `;
+
+        card.addEventListener('click', () => {
+          CapacitorBridge.haptic('light');
+          openEditModal(item);
+        });
+        card.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            openEditModal(item);
+          }
+        });
+
+        posterGrid.appendChild(card);
+      });
+    }
+
+    /* =========================================================================
+       MODAL LOGIC (ADD & EDIT)
+       ========================================================================= */
+    function setActivePill(container, attr, value) {
+      container.querySelectorAll('button').forEach((btn) => {
+        btn.classList.toggle('active', btn.getAttribute(attr) === value);
+      });
+    }
+
+    function updatePosterPreviewUI(dataUrl) {
+      if (dataUrl) {
+        posterPreview.src = dataUrl;
+        posterPreview.classList.remove('hidden');
+        uploadPlaceholder.classList.add('hidden');
+        changePosterBadge.classList.remove('hidden');
+      } else {
+        posterPreview.src = '';
+        posterPreview.classList.add('hidden');
+        uploadPlaceholder.classList.remove('hidden');
+        changePosterBadge.classList.add('hidden');
+      }
+    }
+
+    function resetDeleteConfirmation() {
+      deleteTriggerBtn.classList.remove('hidden');
+      deleteConfirmBox.classList.add('hidden');
+    }
+
+    function openAddModal() {
+      editingId = null;
+      modalTitle.textContent = 'Add Title';
+      saveBtn.textContent = 'Add Entry';
+
+      titleInput.value = '';
+      dateInput.value = getTodayISO();
+      selectedType = 'Movie';
+      selectedStatus = 'Watching';
+      selectedOrientation = 'auto';
+      detectedOrientation = 'vertical';
+      currentPosterDataUrl = '';
+      posterInput.value = '';
+
+      setActivePill(modalTypePills, 'data-value', selectedType);
+      setActivePill(modalStatusPills, 'data-value', selectedStatus);
+      setActivePill(orientationPills, 'data-orientation', selectedOrientation);
+      detectedHint.textContent = 'Auto-detect';
+      updatePosterPreviewUI('');
+
+      formError.classList.add('hidden');
+      deleteSection.classList.add('hidden'); // Never show Delete in Add mode
+      resetDeleteConfirmation();
+
+      entryModal.classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function openEditModal(item) {
+      editingId = item.id;
+      modalTitle.textContent = 'Edit Title';
+      saveBtn.textContent = 'Save Changes';
+
+      titleInput.value = item.title;
+      dateInput.value = item.startedDate || getTodayISO();
+      selectedType = item.type || 'Movie';
+      selectedStatus = item.status || 'Watching';
+      selectedOrientation = item.orientationOverride || 'auto';
+      detectedOrientation = item.detectedOrientation || 'vertical';
+      currentPosterDataUrl = item.poster || '';
+      posterInput.value = '';
+
+      setActivePill(modalTypePills, 'data-value', selectedType);
+      setActivePill(modalStatusPills, 'data-value', selectedStatus);
+      setActivePill(orientationPills, 'data-orientation', selectedOrientation);
+      detectedHint.textContent = `Detected: ${detectedOrientation === 'horizontal' ? 'Horizontal 16:9' : 'Vertical 2:3'}`;
+      updatePosterPreviewUI(currentPosterDataUrl);
+
+      formError.classList.add('hidden');
+      deleteSection.classList.remove('hidden'); // Delete ONLY appears inside Edit modal
+      resetDeleteConfirmation();
+
+      entryModal.classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeModal() {
+      entryModal.classList.remove('open');
+      document.body.style.overflow = '';
+    }
+
+    /* =========================================================================
+       EVENT LISTENERS
+       ========================================================================= */
+    searchInput.addEventListener('input', (e) => {
+      currentSearch = e.target.value.trim();
+      clearSearchBtn.classList.toggle('hidden', !currentSearch);
+      renderGrid();
+    });
+
+    clearSearchBtn.addEventListener('click', () => {
+      searchInput.value = '';
+      currentSearch = '';
+      clearSearchBtn.classList.add('hidden');
+      searchInput.focus();
+      renderGrid();
+    });
+
+    statusFiltersEl.addEventListener('click', (e) => {
+      const btn = e.target.closest('button[data-status]');
+      if (!btn) return;
+      currentStatusFilter = btn.getAttribute('data-status');
+      setActivePill(statusFiltersEl, 'data-status', currentStatusFilter);
+      CapacitorBridge.haptic('light');
+      renderGrid();
+    });
+
+    typeFiltersEl.addEventListener('click', (e) => {
+      const btn = e.target.closest('button[data-type]');
+      if (!btn) return;
+      currentTypeFilter = btn.getAttribute('data-type');
+      setActivePill(typeFiltersEl, 'data-type', currentTypeFilter);
+      CapacitorBridge.haptic('light');
+      renderGrid();
+    });
+
+    addFabBtn.addEventListener('click', () => {
+      CapacitorBridge.haptic('medium');
+      openAddModal();
+    });
+
+    closeModalBtn.addEventListener('click', closeModal);
+    entryModal.addEventListener('click', (e) => {
+      if (e.target === entryModal) closeModal();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && entryModal.classList.contains('open')) {
+        closeModal();
+      }
+    });
+
+    modalTypePills.addEventListener('click', (e) => {
+      const btn = e.target.closest('button[data-value]');
+      if (!btn) return;
+      selectedType = btn.getAttribute('data-value');
+      setActivePill(modalTypePills, 'data-value', selectedType);
+    });
+
+    modalStatusPills.addEventListener('click', (e) => {
+      const btn = e.target.closest('button[data-value]');
+      if (!btn) return;
+      selectedStatus = btn.getAttribute('data-value');
+      setActivePill(modalStatusPills, 'data-value', selectedStatus);
+    });
+
+    orientationPills.addEventListener('click', (e) => {
+      const btn = e.target.closest('button[data-orientation]');
+      if (!btn) return;
+      selectedOrientation = btn.getAttribute('data-orientation');
+      setActivePill(orientationPills, 'data-orientation', selectedOrientation);
+    });
+
+    // Poster Upload: Uses Native Capacitor Gallery if available, else Web File Picker
+    uploadZone.addEventListener('click', async () => {
+      const nativeResult = await CapacitorBridge.pickNativePhoto();
+      if (nativeResult.status === 'picked') {
+        await handleDataUrlSelection(nativeResult.dataUrl);
+      } else if (nativeResult.status === 'fallback') {
+        posterInput.click();
+      }
+    });
+
+    uploadZone.addEventListener('dragover', (e) => {
+      e.preventDefault();
+      uploadZone.classList.add('dragover');
+    });
+    uploadZone.addEventListener('dragleave', () => {
+      uploadZone.classList.remove('dragover');
+    });
+    uploadZone.addEventListener('drop', async (e) => {
+      e.preventDefault();
+      uploadZone.classList.remove('dragover');
+      const file = e.dataTransfer.files[0];
+      if (file) await handleFileSelection(file);
+    });
+
+    posterInput.addEventListener('change', async (e) => {
+      const file = e.target.files[0];
+      if (file) await handleFileSelection(file);
+    });
+
+    async function handleDataUrlSelection(rawDataUrl) {
+      try {
+        formError.classList.add('hidden');
+        const { dataUrl, orientation } = await processImageDataUrl(rawDataUrl);
+        currentPosterDataUrl = dataUrl;
+        detectedOrientation = orientation;
+        detectedHint.textContent = `Detected: ${orientation === 'horizontal' ? 'Horizontal 16:9' : 'Vertical 2:3'}`;
+        updatePosterPreviewUI(dataUrl);
+      } catch (err) {
+        formError.textContent = err.message;
+        formError.classList.remove('hidden');
+      }
+    }
+
+    async function handleFileSelection(file) {
+      try {
+        formError.classList.add('hidden');
+        const { dataUrl, orientation } = await processPosterFile(file);
+        currentPosterDataUrl = dataUrl;
+        detectedOrientation = orientation;
+        detectedHint.textContent = `Detected: ${orientation === 'horizontal' ? 'Horizontal 16:9' : 'Vertical 2:3'}`;
+        updatePosterPreviewUI(dataUrl);
+      } catch (err) {
+        formError.textContent = err.message;
+        formError.classList.remove('hidden');
+      }
+    }
+
+    // Form Submit (Add or Save Changes)
+    entryForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const title = titleInput.value.trim();
+      if (!title) {
+        formError.textContent = 'Please enter a title.';
+        formError.classList.remove('hidden');
+        return;
+      }
+
+      const existing = editingId ? allEntries.find((item) => item.id === editingId) : null;
+      const entry = {
+        id: editingId || `entry_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`,
+        title,
+        type: selectedType,
+        status: selectedStatus,
+        startedDate: dateInput.value || getTodayISO(),
+        poster: currentPosterDataUrl,
+        detectedOrientation,
+        orientationOverride: selectedOrientation,
+        createdAt: existing ? existing.createdAt : Date.now()
+      };
+
+      try {
+        await dbPut(entry);
+        allEntries = await dbGetAll();
+        renderGrid();
+        closeModal();
+        CapacitorBridge.haptic('success');
+        showToast(editingId ? 'Changes saved' : 'Title added');
+      } catch (err) {
+        formError.textContent = 'Could not save entry. Please try again.';
+        formError.classList.remove('hidden');
+      }
+    });
+
+    // Two-Step Delete (Inside Edit Modal Only)
+    deleteTriggerBtn.addEventListener('click', () => {
+      CapacitorBridge.haptic('light');
+      deleteTriggerBtn.classList.add('hidden');
+      deleteConfirmBox.classList.remove('hidden');
+    });
+
+    cancelDeleteBtn.addEventListener('click', resetDeleteConfirmation);
+
+    confirmDeleteBtn.addEventListener('click', async () => {
+      if (!editingId) return;
+      try {
+        await dbDelete(editingId);
+        allEntries = await dbGetAll();
+        renderGrid();
+        closeModal();
+        CapacitorBridge.haptic('medium');
+        showToast('Title deleted');
+      } catch (err) {
+        formError.textContent = 'Failed to delete entry.';
+        formError.classList.remove('hidden');
+      }
+    });
+
+    // Android Hardware Back Button Handling in Capacitor
+    CapacitorBridge.registerBackButton((_info, exitApp) => {
+      if (entryModal.classList.contains('open')) {
+        closeModal();
+        return;
+      }
+      if (currentSearch) {
+        searchInput.value = '';
+        currentSearch = '';
+        clearSearchBtn.classList.add('hidden');
+        renderGrid();
+        return;
+      }
+      if (currentStatusFilter !== 'All' || currentTypeFilter !== 'All Types') {
+        currentStatusFilter = 'All';
+        currentTypeFilter = 'All Types';
+        setActivePill(statusFiltersEl, 'data-status', 'All');
+        setActivePill(typeFiltersEl, 'data-type', 'All Types');
+        renderGrid();
+        return;
+      }
+      const now = Date.now();
+      if (now - lastBackPressTime < 2000) {
+        exitApp();
+      } else {
+        lastBackPressTime = now;
+        showToast('Press back again to exit');
+      }
+    });
+
+    /* =========================================================================
+       INITIALIZATION
+       ========================================================================= */
+    async function initApp() {
+      initTheme();
+
+      // Request persistent storage so mobile WebViews do not evict posters
+      if (navigator.storage && typeof navigator.storage.persist === 'function') {
+        try {
+          await navigator.storage.persist();
+        } catch (_) {}
+      }
+
+      try {
+        await openDB();
+        allEntries = await dbGetAll();
+        renderGrid();
+      } catch (err) {
+        console.error('IndexedDB initialization error:', err);
+        renderGrid();
+      } finally {
+        CapacitorBridge.hideSplash();
+      }
+    }
+
+    window.addEventListener('DOMContentLoaded', initApp);
+  </script>
+</body>
+</html>
