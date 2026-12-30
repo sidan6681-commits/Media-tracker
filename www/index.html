@@ -3,7 +3,6 @@
 <html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
-  <!-- Capacitor / Mobile Edge-to-Edge Viewport with Safe-Area Support -->
   <meta
     name="viewport"
     content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
@@ -14,20 +13,13 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <title>Media Tracker</title>
 
-  <!-- Load Tailwind CSS -->
-  <script src="https://cdn.tailwindcss.com"></script>
-
-  <!-- Load Inter Font -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
-
   <style>
     /* =========================================================================
-       THEME VARIABLES: PASTEL LAVENDER (DARK & LIGHT MODES)
-       Never uses pure pitch black (#000000)
+       100% SELF-CONTAINED CSS (NO EXTERNAL CDN — INSTANT OFFLINE LAUNCH)
+       PASTEL LAVENDER THEME (DARK & LIGHT MODES, NEVER PURE BLACK)
        ========================================================================= */
     :root {
+      color-scheme: dark;
       --lavender-100: #f3e8ff;
       --lavender-200: #e9d5ff;
       --lavender-300: #d8b4fe;
@@ -41,18 +33,16 @@
       --sal: env(safe-area-inset-left, 0px);
       --sar: env(safe-area-inset-right, 0px);
 
-      /* Default Dark Mode: Deep Twilight / Slate-Violet */
+      /* Default Dark Mode: Deep Twilight / Slate-Violet (Not pitch black) */
       --bg-base: #161422;
-      --bg-glow-1: rgba(183, 148, 244, 0.14);
-      --bg-glow-2: rgba(196, 181, 253, 0.08);
       --bg-surface: rgba(255, 255, 255, 0.06);
-      --bg-surface-hover: rgba(255, 255, 255, 0.1);
-      --bg-header: rgba(22, 20, 34, 0.82);
+      --bg-surface-hover: rgba(255, 255, 255, 0.11);
+      --bg-header: rgba(22, 20, 34, 0.94);
       --bg-modal: #1e1a2e;
-      --bg-input: rgba(255, 255, 255, 0.05);
+      --bg-input: rgba(255, 255, 255, 0.06);
 
       --border-subtle: rgba(216, 180, 254, 0.16);
-      --border-strong: rgba(216, 180, 254, 0.35);
+      --border-strong: rgba(216, 180, 254, 0.36);
 
       --text-primary: #f5f3ff;
       --text-secondary: #c4bed6;
@@ -63,22 +53,25 @@
       --pill-count-bg: rgba(255, 255, 255, 0.1);
       --pill-active-count-bg: rgba(28, 22, 43, 0.14);
 
-      --shadow-card: 0 10px 28px -8px rgba(8, 6, 16, 0.55);
-      --shadow-fab: 0 10px 25px -4px rgba(183, 148, 244, 0.45);
+      --type-active-bg: rgba(216, 180, 254, 0.18);
+      --type-active-border: #d8b4fe;
+      --type-active-text: #f5f3ff;
+
+      --shadow-card: 0 10px 24px -8px rgba(8, 6, 16, 0.55);
+      --shadow-fab: 0 10px 24px -4px rgba(183, 148, 244, 0.45);
     }
 
     [data-theme="light"] {
+      color-scheme: light;
       /* Light Mode: Airy Lavender-Tinted Mist */
       --bg-base: #f5f2fc;
-      --bg-glow-1: rgba(196, 181, 253, 0.32);
-      --bg-glow-2: rgba(233, 213, 255, 0.4);
-      --bg-surface: rgba(255, 255, 255, 0.82);
-      --bg-surface-hover: rgba(255, 255, 255, 0.96);
-      --bg-header: rgba(245, 242, 252, 0.88);
+      --bg-surface: rgba(255, 255, 255, 0.88);
+      --bg-surface-hover: #ffffff;
+      --bg-header: rgba(245, 242, 252, 0.95);
       --bg-modal: #ffffff;
-      --bg-input: rgba(245, 242, 252, 0.75);
+      --bg-input: #efebf9;
 
-      --border-subtle: rgba(167, 139, 250, 0.24);
+      --border-subtle: rgba(167, 139, 250, 0.25);
       --border-strong: rgba(167, 139, 250, 0.55);
 
       --text-primary: #1f1b2e;
@@ -87,17 +80,20 @@
 
       --pill-active-bg: #c4b5fd;
       --pill-active-text: #1f1b2e;
-      --pill-count-bg: rgba(139, 92, 246, 0.1);
+      --pill-count-bg: rgba(139, 92, 246, 0.12);
       --pill-active-count-bg: rgba(31, 27, 46, 0.12);
 
-      --shadow-card: 0 10px 26px -8px rgba(109, 92, 166, 0.18);
-      --shadow-fab: 0 10px 24px -4px rgba(159, 122, 234, 0.45);
+      --type-active-bg: rgba(196, 181, 253, 0.34);
+      --type-active-border: #a78bfa;
+      --type-active-text: #2e1d52;
+
+      --shadow-card: 0 10px 24px -8px rgba(109, 92, 166, 0.18);
+      --shadow-fab: 0 10px 22px -4px rgba(159, 122, 234, 0.45);
     }
 
-    * {
+    *, *::before, *::after {
       box-sizing: border-box;
       -webkit-tap-highlight-color: transparent;
-      -webkit-touch-callout: none;
     }
 
     html {
@@ -105,34 +101,52 @@
     }
 
     body {
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
       background-color: var(--bg-base);
       background-image:
-        radial-gradient(circle at 15% 0%, var(--bg-glow-1) 0%, transparent 45%),
-        radial-gradient(circle at 85% 20%, var(--bg-glow-2) 0%, transparent 45%);
-      background-attachment: fixed;
+        radial-gradient(circle at 12% 0%, rgba(183, 148, 244, 0.16) 0%, transparent 45%),
+        radial-gradient(circle at 88% 18%, rgba(196, 181, 253, 0.1) 0%, transparent 45%);
       color: var(--text-primary);
       min-height: 100vh;
       min-height: 100dvh;
       margin: 0;
-      transition: background-color 0.28s ease, color 0.28s ease;
+      padding: 0;
+      line-height: 1.45;
       overflow-x: hidden;
       overscroll-behavior-y: none;
-      user-select: none;
-      -webkit-user-select: none;
-    }
-
-    /* Allow text selection inside form inputs */
-    input, textarea {
-      user-select: text;
-      -webkit-user-select: text;
+      -webkit-font-smoothing: antialiased;
+      transition: background-color 0.25s ease, color 0.25s ease;
     }
 
     button {
+      font-family: inherit;
+      cursor: pointer;
       touch-action: manipulation;
+      border: none;
+      background: none;
+      color: inherit;
+      padding: 0;
     }
 
-    /* Hide scrollbars cleanly for horizontal filter rows */
+    input {
+      font-family: inherit;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* Visually hidden file input (kept rendered so Android/MIUI WebView always opens gallery) */
+    .sr-only-input {
+      position: fixed;
+      top: -9999px;
+      left: -9999px;
+      width: 1px;
+      height: 1px;
+      opacity: 0;
+      pointer-events: none;
+    }
+
     .no-scrollbar::-webkit-scrollbar {
       display: none;
     }
@@ -141,132 +155,201 @@
       scrollbar-width: none;
     }
 
-    /* Safe-Area Aware Header & Main Spacing */
-    .safe-header-inner {
+    /* =========================================================================
+       STICKY MINIMAL HEADER
+       ========================================================================= */
+    .app-header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: var(--bg-header);
+      border-bottom: 1px solid var(--border-subtle);
+      transition: background-color 0.25s ease, border-color 0.25s ease;
+    }
+
+    .header-inner {
+      max-width: 1024px;
+      margin: 0 auto;
       padding-top: calc(0.875rem + var(--sat));
       padding-left: calc(1rem + var(--sal));
       padding-right: calc(1rem + var(--sar));
       padding-bottom: 0.75rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
     }
 
-    .safe-main {
-      padding-top: 1.25rem;
-      padding-left: calc(1rem + var(--sal));
-      padding-right: calc(1rem + var(--sar));
-      padding-bottom: calc(7rem + var(--sab));
-    }
-
-    .safe-fab {
-      bottom: calc(1.5rem + var(--sab));
-      right: calc(1.25rem + var(--sar));
-    }
-
-    .safe-modal-sheet {
-      padding-bottom: calc(1.5rem + var(--sab));
-    }
-
-    .safe-toast {
-      bottom: calc(6rem + var(--sab));
-    }
-
-    /* Glassmorphism surfaces */
-    .glass-header {
-      background: var(--bg-header);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-      border-bottom: 1px solid var(--border-subtle);
-      transition: background-color 0.28s ease, border-color 0.28s ease;
+    .top-utility-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
     }
 
     .glass-surface {
       background: var(--bg-surface);
       border: 1px solid var(--border-subtle);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      transition: all 0.2s ease;
+      transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
     }
 
-    .glass-surface:hover {
-      background: var(--bg-surface-hover);
-      border-color: var(--border-strong);
+    .theme-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 9999px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-primary);
+    }
+    .theme-btn:active {
+      transform: scale(0.92);
     }
 
-    /* Search Input */
+    .tracked-pill {
+      padding: 0.375rem 0.875rem;
+      border-radius: 9999px;
+      display: flex;
+      align-items: center;
+      gap: 0.375rem;
+      font-size: 0.75rem;
+      font-weight: 500;
+    }
+    .tracked-count {
+      font-weight: 700;
+      color: var(--lavender-400);
+    }
+    .tracked-label {
+      color: var(--text-secondary);
+    }
+
+    /* Search Box */
+    .search-wrap {
+      position: relative;
+      width: 100%;
+    }
+    .search-icon {
+      position: absolute;
+      left: 0.875rem;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 16px;
+      height: 16px;
+      color: var(--text-muted);
+      pointer-events: none;
+    }
     .search-input {
+      width: 100%;
+      padding: 0.65rem 2.25rem 0.65rem 2.5rem;
+      border-radius: 1rem;
       background: var(--bg-input);
       border: 1px solid var(--border-subtle);
       color: var(--text-primary);
-      transition: all 0.2s ease;
+      font-size: 0.875rem;
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
     }
     .search-input::placeholder {
       color: var(--text-muted);
     }
     .search-input:focus {
-      outline: none;
       border-color: var(--lavender-300);
       box-shadow: 0 0 0 3px rgba(216, 180, 254, 0.18);
     }
+    .clear-search-btn {
+      position: absolute;
+      right: 0.625rem;
+      top: 50%;
+      transform: translateY(-50%);
+      padding: 0.25rem;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
 
-    /* Filter Pills */
+    /* Filter Rows */
+    .pill-row {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      overflow-x: auto;
+      padding-bottom: 2px;
+    }
+
     .filter-pill {
       background: var(--bg-surface);
       border: 1px solid var(--border-subtle);
       color: var(--text-secondary);
-      transition: all 0.2s ease;
+      padding: 0.375rem 0.875rem;
+      border-radius: 9999px;
+      font-size: 0.75rem;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
       white-space: nowrap;
-      cursor: pointer;
-    }
-    .filter-pill:hover {
-      border-color: var(--border-strong);
-      color: var(--text-primary);
+      flex-shrink: 0;
+      transition: all 0.18s ease;
     }
     .filter-pill.active {
       background: var(--pill-active-bg);
       border-color: var(--pill-active-bg);
       color: var(--pill-active-text);
       font-weight: 600;
-      box-shadow: 0 4px 14px -3px rgba(196, 181, 253, 0.45);
     }
-
-    .filter-pill .count-badge {
+    .count-badge {
       background: var(--pill-count-bg);
       color: var(--text-secondary);
-      transition: all 0.2s ease;
+      padding: 0.1rem 0.4rem;
+      border-radius: 9999px;
+      font-size: 0.6875rem;
+      font-weight: 600;
     }
     .filter-pill.active .count-badge {
       background: var(--pill-active-count-bg);
       color: var(--pill-active-text);
     }
 
-    /* Type Filter Pills (secondary row) */
     .type-pill {
       background: var(--bg-surface);
       border: 1px solid var(--border-subtle);
       color: var(--text-secondary);
-      transition: all 0.2s ease;
+      padding: 0.375rem 0.875rem;
+      border-radius: 9999px;
+      font-size: 0.75rem;
+      font-weight: 500;
       white-space: nowrap;
-      cursor: pointer;
-    }
-    .type-pill:hover {
-      border-color: var(--border-strong);
-      color: var(--text-primary);
+      flex-shrink: 0;
+      transition: all 0.18s ease;
     }
     .type-pill.active {
-      background: rgba(216, 180, 254, 0.18);
-      border-color: var(--lavender-300);
-      color: var(--text-primary);
+      background: var(--type-active-bg);
+      border-color: var(--type-active-border);
+      color: var(--type-active-text);
       font-weight: 600;
     }
-    [data-theme="light"] .type-pill.active {
-      background: rgba(196, 181, 253, 0.32);
-      border-color: var(--lavender-500);
-      color: #2e1d52;
+
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 9999px;
+      flex-shrink: 0;
     }
+    .dot-watching { background: #34d399; }
+    .dot-dropped { background: #fb7185; }
+    .dot-completed { background: #d8b4fe; }
 
     /* =========================================================================
-       ADAPTIVE POSTER GRID
-       2 columns on mobile, up to 4 columns on desktop, dense packing
+       MAIN ADAPTIVE POSTER GRID
        ========================================================================= */
+    .main-container {
+      max-width: 1024px;
+      margin: 0 auto;
+      padding-top: 1.125rem;
+      padding-left: calc(1rem + var(--sal));
+      padding-right: calc(1rem + var(--sar));
+      padding-bottom: calc(6.5rem + var(--sab));
+    }
+
     .poster-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -288,32 +371,25 @@
       }
     }
 
-    /* Media Card */
     .media-card {
       position: relative;
       border-radius: 1.125rem;
       overflow: hidden;
-      background-color: #231d36;
+      background: linear-gradient(135deg, #2d2547 0%, #1b162c 100%);
       border: 1px solid var(--border-subtle);
       box-shadow: var(--shadow-card);
       cursor: pointer;
-      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.22s ease, box-shadow 0.22s ease;
+      transition: transform 0.18s ease, border-color 0.2s ease;
+      user-select: none;
+      -webkit-user-select: none;
     }
-
-    .media-card:hover {
-      transform: translateY(-3px);
-      border-color: var(--lavender-300);
-    }
-
     .media-card:active {
-      transform: scale(0.98);
+      transform: scale(0.975);
     }
-
     .media-card.vertical {
       grid-column: span 1;
       aspect-ratio: 2 / 3;
     }
-
     .media-card.horizontal {
       grid-column: span 2;
       aspect-ratio: 16 / 9;
@@ -324,154 +400,486 @@
       height: 100%;
       object-fit: cover;
       display: block;
-      transition: transform 0.4s ease;
       pointer-events: none;
     }
 
-    .media-card:hover img {
-      transform: scale(1.03);
+    .card-placeholder {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: rgba(216, 180, 254, 0.35);
     }
 
-    /* Smooth bottom dark gradient for crisp white text legibility */
     .card-gradient {
       position: absolute;
       inset: 0;
       background: linear-gradient(
         180deg,
-        rgba(18, 15, 29, 0.25) 0%,
-        rgba(18, 15, 29, 0.0) 35%,
-        rgba(18, 15, 29, 0.52) 70%,
+        rgba(18, 15, 29, 0.28) 0%,
+        rgba(18, 15, 29, 0) 36%,
+        rgba(18, 15, 29, 0.56) 72%,
         rgba(14, 11, 24, 0.92) 100%
       );
       pointer-events: none;
     }
 
-    /* Frosted Badges on Cards */
+    .card-top-badges {
+      position: absolute;
+      top: 0.625rem;
+      left: 0.625rem;
+      right: 0.625rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.375rem;
+      pointer-events: none;
+    }
+
     .status-badge {
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
-      background: rgba(20, 18, 32, 0.62);
-      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(20, 18, 32, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.16);
       color: #ffffff;
+      padding: 0.25rem 0.625rem;
+      border-radius: 9999px;
+      font-size: 0.6875rem;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
     }
 
     .type-badge {
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
-      background: rgba(233, 213, 255, 0.22);
-      border: 1px solid rgba(233, 213, 255, 0.36);
-      color: #f5edff;
+      background: rgba(216, 180, 254, 0.28);
+      border: 1px solid rgba(233, 213, 255, 0.42);
+      color: #f8f2ff;
+      padding: 0.25rem 0.55rem;
+      border-radius: 9999px;
+      font-size: 0.625rem;
+      font-weight: 700;
+      text-transform: uppercase;
       letter-spacing: 0.05em;
     }
 
-    /* Floating Action Button (+) */
+    .card-bottom-info {
+      position: absolute;
+      bottom: 0.75rem;
+      left: 0.75rem;
+      right: 0.75rem;
+      pointer-events: none;
+    }
+
+    .card-title {
+      margin: 0;
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 0.9rem;
+      line-height: 1.25;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.5);
+    }
+
+    .card-date {
+      margin-top: 0.25rem;
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+      color: rgba(255, 255, 255, 0.78);
+      font-size: 0.6875rem;
+    }
+
+    /* Empty State */
+    .empty-state {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 4.5rem 1.5rem;
+    }
+    .empty-icon-box {
+      width: 64px;
+      height: 64px;
+      border-radius: 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 1rem;
+      color: var(--lavender-300);
+    }
+    .empty-title {
+      margin: 0 0 0.25rem 0;
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+    .empty-subtitle {
+      margin: 0;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      max-width: 260px;
+    }
+
+    /* =========================================================================
+       FLOATING "+" BUTTON
+       ========================================================================= */
     .fab-btn {
+      position: fixed;
+      bottom: calc(1.5rem + var(--sab));
+      right: calc(1.25rem + var(--sar));
+      z-index: 30;
+      width: 56px;
+      height: 56px;
+      border-radius: 9999px;
       background: linear-gradient(135deg, #e9d5ff 0%, #c4b5fd 50%, #a78bfa 100%);
       color: #1c152e;
       box-shadow: var(--shadow-fab);
-      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease;
-    }
-    .fab-btn:hover {
-      transform: scale(1.06);
-      box-shadow: 0 14px 30px -4px rgba(183, 148, 244, 0.6);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.16s ease;
     }
     .fab-btn:active {
-      transform: scale(0.94);
+      transform: scale(0.92);
     }
 
-    /* Modal Backdrop & Sheet */
+    /* =========================================================================
+       ADD / EDIT MODAL (DISPLAY: NONE WHEN CLOSED SO IT NEVER BLOCKS TOUCH)
+       ========================================================================= */
     .modal-backdrop {
-      background: rgba(12, 10, 22, 0.68);
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.22s ease;
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      background: rgba(12, 10, 22, 0.72);
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 0;
     }
     .modal-backdrop.open {
-      opacity: 1;
-      pointer-events: auto;
+      display: flex;
+    }
+
+    @media (min-width: 640px) {
+      .modal-backdrop {
+        align-items: center;
+        padding: 1rem;
+      }
     }
 
     .modal-sheet {
+      width: 100%;
+      max-width: 448px;
+      max-height: 90vh;
+      overflow-y: auto;
       background: var(--bg-modal);
       border: 1px solid var(--border-subtle);
-      box-shadow: 0 24px 48px -12px rgba(0, 0, 0, 0.5);
-      transform: translateY(20px) scale(0.97);
-      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-    .modal-backdrop.open .modal-sheet {
-      transform: translateY(0) scale(1);
+      border-radius: 1.5rem 1.5rem 0 0;
+      padding: 1.25rem 1.25rem calc(1.5rem + var(--sab)) 1.25rem;
+      box-shadow: 0 24px 48px -12px rgba(0, 0, 0, 0.55);
     }
 
-    /* Modal Form Inputs */
+    @media (min-width: 640px) {
+      .modal-sheet {
+        border-radius: 1.5rem;
+        padding: 1.5rem;
+      }
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 1.125rem;
+    }
+
+    .modal-title {
+      margin: 0;
+      font-size: 1.125rem;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .close-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 9999px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-secondary);
+    }
+
+    .form-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .field-label {
+      display: block;
+      font-size: 0.75rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      margin-bottom: 0.4rem;
+    }
+
+    /* Upload Label (Native HTML <label for="posterInput"> — zero click recursion!) */
+    .upload-zone {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 148px;
+      border-radius: 1rem;
+      border: 1.5px dashed var(--border-strong);
+      background: var(--bg-input);
+      padding: 0.875rem;
+      text-align: center;
+      cursor: pointer;
+      overflow: hidden;
+    }
+
+    .poster-preview-img {
+      width: 100%;
+      max-height: 210px;
+      object-fit: contain;
+      border-radius: 0.75rem;
+      display: block;
+    }
+
+    .upload-placeholder {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.5rem 0;
+    }
+
+    .upload-icon-circle {
+      width: 44px;
+      height: 44px;
+      border-radius: 9999px;
+      background: rgba(216, 180, 254, 0.14);
+      color: var(--lavender-300);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .upload-main-text {
+      margin: 0;
+      font-size: 0.75rem;
+      font-weight: 500;
+      color: var(--text-primary);
+    }
+
+    .upload-sub-text {
+      margin: 0;
+      font-size: 0.6875rem;
+      color: var(--text-muted);
+    }
+
+    .change-poster-badge {
+      position: absolute;
+      bottom: 0.625rem;
+      right: 0.625rem;
+      padding: 0.25rem 0.65rem;
+      border-radius: 9999px;
+      font-size: 0.6875rem;
+      font-weight: 500;
+      background: rgba(0, 0, 0, 0.7);
+      color: #ffffff;
+    }
+
+    .pill-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.5rem;
+    }
+
+    .pill-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.5rem;
+    }
+
+    .modal-pill {
+      padding: 0.55rem 0.35rem;
+      border-radius: 0.75rem;
+      font-size: 0.75rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.35rem;
+      text-align: center;
+    }
+
     .modal-input {
+      width: 100%;
+      min-height: 42px;
+      padding: 0.65rem 0.875rem;
+      border-radius: 0.75rem;
       background: var(--bg-input);
       border: 1px solid var(--border-subtle);
       color: var(--text-primary);
-      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+      font-size: 0.875rem;
+      outline: none;
+      -webkit-appearance: none;
+      appearance: none;
+    }
+    .modal-input::placeholder {
+      color: var(--text-muted);
     }
     .modal-input:focus {
-      outline: none;
       border-color: var(--lavender-300);
       box-shadow: 0 0 0 3px rgba(216, 180, 254, 0.18);
     }
 
-    /* Primary Lavender Button */
+    .form-error {
+      margin: 0;
+      font-size: 0.75rem;
+      font-weight: 500;
+      color: #fb7185;
+    }
+
+    .modal-actions {
+      padding-top: 0.35rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+
     .btn-lavender {
+      width: 100%;
+      padding: 0.8rem 1rem;
+      border-radius: 1rem;
       background: linear-gradient(135deg, #d8b4fe 0%, #c4b5fd 100%);
       color: #1c152e;
+      font-size: 0.875rem;
       font-weight: 600;
-      transition: all 0.2s ease;
-    }
-    .btn-lavender:hover {
-      filter: brightness(1.05);
-      box-shadow: 0 6px 18px -4px rgba(196, 181, 253, 0.5);
+      text-align: center;
+      transition: transform 0.15s ease;
     }
     .btn-lavender:active {
       transform: scale(0.98);
     }
 
-    /* Upload Dropzone */
-    .upload-zone {
-      border: 1.5px dashed var(--border-strong);
-      background: var(--bg-input);
-      transition: all 0.2s ease;
+    .btn-delete-trigger {
+      width: 100%;
+      padding: 0.68rem 1rem;
+      border-radius: 1rem;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: #fb7185;
+      background: rgba(244, 63, 94, 0.1);
+      border: 1px solid rgba(251, 113, 133, 0.25);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
     }
-    .upload-zone.dragover {
-      border-color: var(--lavender-300);
-      background: rgba(216, 180, 254, 0.12);
+
+    .delete-confirm-box {
+      padding: 0.75rem;
+      border-radius: 1rem;
+      background: rgba(244, 63, 94, 0.1);
+      border: 1px solid rgba(251, 113, 133, 0.32);
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+    }
+
+    .delete-confirm-text {
+      margin: 0;
+      font-size: 0.75rem;
+      font-weight: 500;
+      text-align: center;
+      color: var(--text-primary);
+    }
+
+    .delete-confirm-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.5rem;
+    }
+
+    .btn-cancel-del {
+      padding: 0.55rem;
+      border-radius: 0.75rem;
+      font-size: 0.75rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+    }
+
+    .btn-confirm-del {
+      padding: 0.55rem;
+      border-radius: 0.75rem;
+      font-size: 0.75rem;
+      font-weight: 600;
+      background: #f43f5e;
+      color: #ffffff;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: calc(5.75rem + var(--sab));
+      left: 50%;
+      transform: translateX(-50%) translateY(10px);
+      z-index: 60;
+      padding: 0.5rem 1rem;
+      border-radius: 9999px;
+      font-size: 0.75rem;
+      font-weight: 500;
+      background: var(--bg-modal);
+      border: 1px solid var(--border-strong);
+      color: var(--text-primary);
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+      white-space: nowrap;
+    }
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
     }
   </style>
 </head>
-<body class="antialiased selection:bg-purple-300 selection:text-purple-950">
+<body>
 
   <!-- =========================================================================
        STICKY MINIMAL HEADER (NO LOGO, NO TITLE, NO SUBTITLE)
        ========================================================================= -->
-  <header class="glass-header sticky top-0 z-30">
-    <div class="max-w-5xl mx-auto safe-header-inner space-y-3">
+  <header class="app-header">
+    <div class="header-inner">
 
       <!-- Top Utility Row: Dark/Light Toggle (Left) + Tracked Count Badge (Right) -->
-      <div class="flex items-center justify-between">
+      <div class="top-utility-row">
         <button
           id="themeToggleBtn"
           type="button"
           aria-label="Toggle dark and light mode"
-          class="glass-surface w-10 h-10 rounded-full flex items-center justify-center text-[var(--text-primary)] active:scale-95"
+          class="glass-surface theme-btn"
         >
-          <span id="themeIcon" class="flex items-center justify-center"></span>
+          <span id="themeIcon" style="display:flex;align-items:center;justify-content:center;"></span>
         </button>
 
-        <div class="glass-surface px-3.5 py-1.5 rounded-full flex items-center gap-1.5 text-xs font-medium">
-          <span id="trackedCount" class="font-bold text-[var(--lavender-400)]">0</span>
-          <span class="text-[var(--text-secondary)]">tracked</span>
+        <div class="glass-surface tracked-pill">
+          <span id="trackedCount" class="tracked-count">0</span>
+          <span class="tracked-label">tracked</span>
         </div>
       </div>
 
       <!-- Search Bar -->
-      <div class="relative">
-        <svg class="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-[var(--text-muted)] pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+      <div class="search-wrap">
+        <svg class="search-icon" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
           <circle cx="11" cy="11" r="8"></circle>
           <path stroke-linecap="round" d="M21 21l-4.35-4.35"></path>
         </svg>
@@ -480,244 +888,193 @@
           type="text"
           placeholder="Search titles..."
           autocomplete="off"
-          class="search-input w-full pl-10 pr-9 py-2.5 rounded-2xl text-sm"
+          class="search-input"
         />
         <button
           id="clearSearchBtn"
           type="button"
           aria-label="Clear search"
-          class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-[var(--text-muted)] hover:text-[var(--text-primary)] p-1"
+          class="clear-search-btn hidden"
         >
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
           </svg>
         </button>
       </div>
 
-      <!-- Status Filter Pills (Horizontally Scrollable) -->
-      <div id="statusFilters" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-0.5">
-        <button type="button" data-status="All" class="filter-pill active px-3.5 py-1.5 rounded-full text-xs flex items-center gap-2">
+      <!-- Status Filter Pills -->
+      <div id="statusFilters" class="pill-row no-scrollbar">
+        <button type="button" data-status="All" class="filter-pill active">
           <span>All</span>
-          <span id="count-All" class="count-badge px-1.5 py-0.5 rounded-full text-[11px] font-semibold">0</span>
+          <span id="count-All" class="count-badge">0</span>
         </button>
-        <button type="button" data-status="Watching" class="filter-pill px-3.5 py-1.5 rounded-full text-xs flex items-center gap-2">
-          <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+        <button type="button" data-status="Watching" class="filter-pill">
+          <span class="status-dot dot-watching"></span>
           <span>Watching</span>
-          <span id="count-Watching" class="count-badge px-1.5 py-0.5 rounded-full text-[11px] font-semibold">0</span>
+          <span id="count-Watching" class="count-badge">0</span>
         </button>
-        <button type="button" data-status="Dropped" class="filter-pill px-3.5 py-1.5 rounded-full text-xs flex items-center gap-2">
-          <span class="w-2 h-2 rounded-full bg-rose-400"></span>
+        <button type="button" data-status="Dropped" class="filter-pill">
+          <span class="status-dot dot-dropped"></span>
           <span>Dropped</span>
-          <span id="count-Dropped" class="count-badge px-1.5 py-0.5 rounded-full text-[11px] font-semibold">0</span>
+          <span id="count-Dropped" class="count-badge">0</span>
         </button>
-        <button type="button" data-status="Completed" class="filter-pill px-3.5 py-1.5 rounded-full text-xs flex items-center gap-2">
-          <span class="w-2 h-2 rounded-full bg-purple-300"></span>
+        <button type="button" data-status="Completed" class="filter-pill">
+          <span class="status-dot dot-completed"></span>
           <span>Completed</span>
-          <span id="count-Completed" class="count-badge px-1.5 py-0.5 rounded-full text-[11px] font-semibold">0</span>
+          <span id="count-Completed" class="count-badge">0</span>
         </button>
       </div>
 
       <!-- Type Filter Pills -->
-      <div id="typeFilters" class="flex items-center gap-2 overflow-x-auto no-scrollbar">
-        <button type="button" data-type="All Types" class="type-pill active px-3.5 py-1.5 rounded-full text-xs">All Types</button>
-        <button type="button" data-type="Movie" class="type-pill px-3.5 py-1.5 rounded-full text-xs">Movie</button>
-        <button type="button" data-type="Anime" class="type-pill px-3.5 py-1.5 rounded-full text-xs">Anime</button>
-        <button type="button" data-type="Series" class="type-pill px-3.5 py-1.5 rounded-full text-xs">Series</button>
+      <div id="typeFilters" class="pill-row no-scrollbar">
+        <button type="button" data-type="All Types" class="type-pill active">All Types</button>
+        <button type="button" data-type="Movie" class="type-pill">Movie</button>
+        <button type="button" data-type="Anime" class="type-pill">Anime</button>
+        <button type="button" data-type="Series" class="type-pill">Series</button>
       </div>
     </div>
   </header>
 
   <!-- =========================================================================
-       MAIN POSTER GRID CONTAINER
+       MAIN POSTER GRID
        ========================================================================= -->
-  <main class="max-w-5xl mx-auto safe-main">
+  <main class="main-container">
     <div id="posterGrid" class="poster-grid"></div>
 
-    <!-- Clean Empty State -->
-    <div id="emptyState" class="hidden flex-col items-center justify-center text-center py-20 px-6">
-      <div class="w-16 h-16 rounded-2xl glass-surface flex items-center justify-center mb-4 text-[var(--lavender-300)]">
-        <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+    <div id="emptyState" class="empty-state hidden">
+      <div class="empty-icon-box glass-surface">
+        <svg width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
           <rect x="2" y="4" width="20" height="16" rx="3" />
           <path stroke-linecap="round" stroke-linejoin="round" d="M10 9l5 3-5 3V9z" />
         </svg>
       </div>
-      <h3 id="emptyTitle" class="text-base font-semibold text-[var(--text-primary)] mb-1">No titles tracked yet</h3>
-      <p id="emptySubtitle" class="text-xs text-[var(--text-muted)] max-w-xs">
+      <h3 id="emptyTitle" class="empty-title">No titles tracked yet</h3>
+      <p id="emptySubtitle" class="empty-subtitle">
         Tap the + button below to add your first movie, anime, or series.
       </p>
     </div>
   </main>
 
   <!-- =========================================================================
-       FLOATING "+" BUTTON (BOTTOM-RIGHT, SAFE-AREA AWARE)
+       FLOATING "+" BUTTON
        ========================================================================= -->
-  <button
-    id="addFabBtn"
-    type="button"
-    aria-label="Add new title"
-    class="fab-btn safe-fab fixed z-30 w-14 h-14 rounded-full flex items-center justify-center"
-  >
-    <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+  <button id="addFabBtn" type="button" aria-label="Add new title" class="fab-btn">
+    <svg width="28" height="28" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
       <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
     </svg>
   </button>
 
   <!-- =========================================================================
-       ADD / EDIT MODAL (DELETE OPTION ONLY APPEARS IN EDIT MODE)
+       ADD / EDIT MODAL (DELETE OPTION ONLY IN EDIT MODE)
        ========================================================================= -->
-  <div id="entryModal" class="modal-backdrop fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4">
-    <div class="modal-sheet safe-modal-sheet w-full sm:max-w-md rounded-t-3xl sm:rounded-3xl max-h-[92vh] overflow-y-auto no-scrollbar p-5 sm:p-6">
+  <div id="entryModal" class="modal-backdrop">
+    <div class="modal-sheet no-scrollbar">
 
-      <!-- Modal Header -->
-      <div class="flex items-center justify-between mb-5">
-        <h2 id="modalTitle" class="text-lg font-semibold text-[var(--text-primary)]">Add Title</h2>
-        <button
-          id="closeModalBtn"
-          type="button"
-          aria-label="Close modal"
-          class="w-9 h-9 rounded-full glass-surface flex items-center justify-center text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
-        >
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+      <div class="modal-header">
+        <h2 id="modalTitle" class="modal-title">Add Title</h2>
+        <button id="closeModalBtn" type="button" aria-label="Close modal" class="glass-surface close-btn">
+          <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
           </svg>
         </button>
       </div>
 
-      <!-- Form -->
-      <form id="entryForm" class="space-y-4">
-        <input type="hidden" id="entryId" />
+      <!-- Hidden File Input placed OUTSIDE the upload label to prevent click bubbling loops -->
+      <input id="posterInput" type="file" accept="image/*" class="hidden" />
 
+      <form id="entryForm" class="form-stack">
         <!-- Poster Upload Area -->
         <div>
-          <label class="block text-xs font-medium text-[var(--text-secondary)] mb-1.5">Poster Image</label>
-          <div
-            id="uploadZone"
-            class="upload-zone relative rounded-2xl overflow-hidden cursor-pointer flex flex-col items-center justify-center min-h-[156px] text-center p-4"
-          >
-            <input id="posterInput" type="file" accept="image/*" class="hidden" />
-            <img id="posterPreview" alt="Poster preview" class="hidden w-full max-h-56 object-contain rounded-xl" />
-            <div id="uploadPlaceholder" class="flex flex-col items-center gap-2 py-3">
-              <div class="w-11 h-11 rounded-full bg-[rgba(216,180,254,0.14)] text-[var(--lavender-300)] flex items-center justify-center">
-                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+          <span class="field-label">Poster Image</span>
+          <label for="posterInput" id="uploadZone" class="upload-zone">
+            <img id="posterPreview" alt="Poster preview" class="poster-preview-img hidden" />
+            <div id="uploadPlaceholder" class="upload-placeholder">
+              <div class="upload-icon-circle">
+                <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5m-13.5-9L12 3m0 0l4.5 4.5M12 3v13.5" />
                 </svg>
               </div>
-              <p class="text-xs font-medium text-[var(--text-primary)]">Tap to upload poster</p>
-              <p class="text-[11px] text-[var(--text-muted)]">Auto-detects vertical (2:3) or horizontal (16:9)</p>
+              <p class="upload-main-text">Tap to upload poster</p>
+              <p class="upload-sub-text">Choose vertical (2:3) or horizontal (16:9) below</p>
             </div>
-            <div id="changePosterBadge" class="hidden absolute bottom-2.5 right-2.5 px-2.5 py-1 rounded-full text-[11px] font-medium bg-black/65 text-white backdrop-blur-md">
-              Change
-            </div>
+            <div id="changePosterBadge" class="change-poster-badge hidden">Change</div>
+          </label>
+        </div>
+
+        <!-- Card Layout Orientation -->
+        <div>
+          <span class="field-label">Card Layout</span>
+          <div class="pill-grid-2" id="orientationPills">
+            <button type="button" data-orientation="vertical" class="type-pill modal-pill active">Vertical 2:3</button>
+            <button type="button" data-orientation="horizontal" class="type-pill modal-pill">Horizontal 16:9</button>
           </div>
         </div>
 
-        <!-- Orientation Override -->
+        <!-- Title -->
         <div>
-          <div class="flex items-center justify-between mb-1.5">
-            <label class="text-xs font-medium text-[var(--text-secondary)]">Card Layout</label>
-            <span id="detectedHint" class="text-[11px] text-[var(--lavender-400)]">Auto-detect</span>
-          </div>
-          <div class="grid grid-cols-3 gap-2" id="orientationPills">
-            <button type="button" data-orientation="auto" class="type-pill active py-2 rounded-xl text-xs text-center">Auto</button>
-            <button type="button" data-orientation="vertical" class="type-pill py-2 rounded-xl text-xs text-center">Vertical 2:3</button>
-            <button type="button" data-orientation="horizontal" class="type-pill py-2 rounded-xl text-xs text-center">Horizontal 16:9</button>
-          </div>
-        </div>
-
-        <!-- Title Input -->
-        <div>
-          <label for="titleInput" class="block text-xs font-medium text-[var(--text-secondary)] mb-1.5">Title</label>
+          <label for="titleInput" class="field-label">Title</label>
           <input
             id="titleInput"
             type="text"
             required
             placeholder="e.g., Dune, Attack on Titan..."
-            class="modal-input w-full px-3.5 py-2.5 rounded-xl text-sm"
+            class="modal-input"
           />
         </div>
 
-        <!-- Type Selector Pills -->
+        <!-- Type -->
         <div>
-          <label class="block text-xs font-medium text-[var(--text-secondary)] mb-1.5">Type</label>
-          <div class="grid grid-cols-3 gap-2" id="modalTypePills">
-            <button type="button" data-value="Movie" class="type-pill active py-2 rounded-xl text-xs text-center">Movie</button>
-            <button type="button" data-value="Anime" class="type-pill py-2 rounded-xl text-xs text-center">Anime</button>
-            <button type="button" data-value="Series" class="type-pill py-2 rounded-xl text-xs text-center">Series</button>
+          <span class="field-label">Type</span>
+          <div class="pill-grid-3" id="modalTypePills">
+            <button type="button" data-value="Movie" class="type-pill modal-pill active">Movie</button>
+            <button type="button" data-value="Anime" class="type-pill modal-pill">Anime</button>
+            <button type="button" data-value="Series" class="type-pill modal-pill">Series</button>
           </div>
         </div>
 
-        <!-- Status Selector Pills -->
+        <!-- Status -->
         <div>
-          <label class="block text-xs font-medium text-[var(--text-secondary)] mb-1.5">Status</label>
-          <div class="grid grid-cols-3 gap-2" id="modalStatusPills">
-            <button type="button" data-value="Watching" class="type-pill active py-2 rounded-xl text-xs flex items-center justify-center gap-1.5">
-              <span class="w-2 h-2 rounded-full bg-emerald-400"></span>Watching
+          <span class="field-label">Status</span>
+          <div class="pill-grid-3" id="modalStatusPills">
+            <button type="button" data-value="Watching" class="type-pill modal-pill active">
+              <span class="status-dot dot-watching"></span>Watching
             </button>
-            <button type="button" data-value="Completed" class="type-pill py-2 rounded-xl text-xs flex items-center justify-center gap-1.5">
-              <span class="w-2 h-2 rounded-full bg-purple-300"></span>Completed
+            <button type="button" data-value="Completed" class="type-pill modal-pill">
+              <span class="status-dot dot-completed"></span>Completed
             </button>
-            <button type="button" data-value="Dropped" class="type-pill py-2 rounded-xl text-xs flex items-center justify-center gap-1.5">
-              <span class="w-2 h-2 rounded-full bg-rose-400"></span>Dropped
+            <button type="button" data-value="Dropped" class="type-pill modal-pill">
+              <span class="status-dot dot-dropped"></span>Dropped
             </button>
           </div>
         </div>
 
         <!-- Started Date -->
         <div>
-          <label for="dateInput" class="block text-xs font-medium text-[var(--text-secondary)] mb-1.5">Started Date</label>
-          <input
-            id="dateInput"
-            type="date"
-            required
-            class="modal-input w-full px-3.5 py-2.5 rounded-xl text-sm"
-          />
+          <label for="dateInput" class="field-label">Started Date</label>
+          <input id="dateInput" type="date" required class="modal-input" />
         </div>
 
-        <!-- Validation Message -->
-        <p id="formError" class="hidden text-xs text-rose-400 font-medium"></p>
+        <!-- Error Message -->
+        <p id="formError" class="form-error hidden"></p>
 
-        <!-- Action Buttons -->
-        <div class="pt-2 space-y-2.5">
-          <button
-            id="saveBtn"
-            type="submit"
-            class="btn-lavender w-full py-3 rounded-2xl text-sm shadow-sm"
-          >
-            Add Entry
-          </button>
+        <!-- Actions -->
+        <div class="modal-actions">
+          <button id="saveBtn" type="submit" class="btn-lavender">Add Entry</button>
 
-          <!-- Delete Section: ONLY visible in Edit Mode -->
-          <div id="deleteSection" class="hidden pt-1">
-            <!-- Initial Delete Trigger -->
-            <button
-              id="deleteTriggerBtn"
-              type="button"
-              class="w-full py-2.5 rounded-2xl text-xs font-semibold text-rose-400 bg-rose-500/10 border border-rose-400/20 hover:bg-rose-500/15 transition flex items-center justify-center gap-2"
-            >
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <!-- Delete Section: ONLY visible when editing an existing entry -->
+          <div id="deleteSection" class="hidden">
+            <button id="deleteTriggerBtn" type="button" class="btn-delete-trigger">
+              <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
               </svg>
               <span>Delete Entry</span>
             </button>
 
-            <!-- Inline Two-Step Confirmation (No alert/confirm) -->
-            <div id="deleteConfirmBox" class="hidden p-3 rounded-2xl bg-rose-500/10 border border-rose-400/30 space-y-2.5">
-              <p class="text-xs text-center text-[var(--text-primary)] font-medium">Remove this title permanently?</p>
-              <div class="grid grid-cols-2 gap-2">
-                <button
-                  id="cancelDeleteBtn"
-                  type="button"
-                  class="py-2 rounded-xl text-xs font-medium glass-surface text-[var(--text-secondary)]"
-                >
-                  Cancel
-                </button>
-                <button
-                  id="confirmDeleteBtn"
-                  type="button"
-                  class="py-2 rounded-xl text-xs font-semibold bg-rose-500 text-white hover:bg-rose-600 transition"
-                >
-                  Yes, Delete
-                </button>
+            <div id="deleteConfirmBox" class="delete-confirm-box hidden">
+              <p class="delete-confirm-text">Remove this title permanently?</p>
+              <div class="delete-confirm-grid">
+                <button id="cancelDeleteBtn" type="button" class="glass-surface btn-cancel-del">Cancel</button>
+                <button id="confirmDeleteBtn" type="button" class="btn-confirm-del">Yes, Delete</button>
               </div>
             </div>
           </div>
@@ -726,108 +1083,44 @@
     </div>
   </div>
 
-  <!-- Subtle Toast Notification -->
-  <div
-    id="toast"
-    class="safe-toast fixed left-1/2 -translate-x-1/2 z-50 px-4 py-2 rounded-full text-xs font-medium glass-surface text-[var(--text-primary)] shadow-lg opacity-0 pointer-events-none transition-all duration-300 translate-y-2"
-  ></div>
+  <!-- Toast -->
+  <div id="toast" class="toast"></div>
 
   <script>
     /* =========================================================================
-       CAPACITOR NATIVE BRIDGE (SAFE, ZERO-DEPENDENCY RUNTIME DETECTION)
-       Works seamlessly inside Capacitor (Android/iOS) AND regular browsers.
-       Optional Capacitor plugins supported automatically if installed:
-         - @capacitor/status-bar
-         - @capacitor/app
-         - @capacitor/haptics
-         - @capacitor/camera
-         - @capacitor/splash-screen
+       CAPACITOR SAFE NATIVE BRIDGE
        ========================================================================= */
     const CapacitorBridge = (() => {
       const cap = window.Capacitor || null;
-      const plugins = (cap && cap.Plugins) ? cap.Plugins : {};
-      const isNative = !!(
-        cap &&
-        typeof cap.isNativePlatform === 'function' &&
-        cap.isNativePlatform()
-      );
+      const plugins = cap && cap.Plugins ? cap.Plugins : {};
+      const isNative = !!(cap && typeof cap.isNativePlatform === 'function' && cap.isNativePlatform());
 
-      // Sync native StatusBar color & icon contrast with current theme
-      async function syncStatusBar(theme) {
+      function syncStatusBar(theme) {
         const bgColor = theme === 'dark' ? '#161422' : '#f5f2fc';
         const metaTheme = document.getElementById('metaThemeColor');
         if (metaTheme) metaTheme.setAttribute('content', bgColor);
 
         if (!isNative || !plugins.StatusBar) return;
         try {
-          // DARK style = light status bar icons (for dark backgrounds)
-          // LIGHT style = dark status bar icons (for light backgrounds)
-          await plugins.StatusBar.setStyle({
-            style: theme === 'dark' ? 'DARK' : 'LIGHT'
-          });
+          plugins.StatusBar.setStyle({ style: theme === 'dark' ? 'DARK' : 'LIGHT' }).catch(() => {});
           if (typeof plugins.StatusBar.setBackgroundColor === 'function') {
-            await plugins.StatusBar.setBackgroundColor({ color: bgColor });
+            plugins.StatusBar.setBackgroundColor({ color: bgColor }).catch(() => {});
           }
-        } catch (err) {
-          console.warn('Capacitor StatusBar sync skipped:', err);
-        }
+        } catch (_) {}
       }
 
-      // Subtle haptic feedback on key user actions
-      async function haptic(type = 'light') {
+      function haptic(type = 'light') {
         try {
           if (isNative && plugins.Haptics) {
             if (type === 'success' && typeof plugins.Haptics.notification === 'function') {
-              await plugins.Haptics.notification({ type: 'SUCCESS' });
+              plugins.Haptics.notification({ type: 'SUCCESS' }).catch(() => {});
             } else if (typeof plugins.Haptics.impact === 'function') {
-              const style = type === 'medium' ? 'MEDIUM' : 'LIGHT';
-              await plugins.Haptics.impact({ style });
+              plugins.Haptics.impact({ style: type === 'medium' ? 'MEDIUM' : 'LIGHT' }).catch(() => {});
             }
-          } else if (navigator.vibrate) {
-            navigator.vibrate(type === 'medium' ? 18 : 10);
           }
-        } catch (_) {
-          // Ignore haptic errors on unsupported devices
-        }
+        } catch (_) {}
       }
 
-      // Hide Capacitor SplashScreen once data has rendered
-      async function hideSplash() {
-        if (!isNative || !plugins.SplashScreen) return;
-        try {
-          await plugins.SplashScreen.hide();
-        } catch (_) {
-          // Ignore if splash screen already hidden
-        }
-      }
-
-      // Native photo gallery picker via @capacitor/camera (if installed)
-      // Returns { status: 'picked', dataUrl } | { status: 'cancelled' } | { status: 'fallback' }
-      async function pickNativePhoto() {
-        if (!isNative || !plugins.Camera || typeof plugins.Camera.getPhoto !== 'function') {
-          return { status: 'fallback' };
-        }
-        try {
-          const photo = await plugins.Camera.getPhoto({
-            quality: 85,
-            allowEditing: false,
-            resultType: 'dataUrl',
-            source: 'PHOTOS'
-          });
-          if (photo && photo.dataUrl) {
-            return { status: 'picked', dataUrl: photo.dataUrl };
-          }
-          return { status: 'cancelled' };
-        } catch (err) {
-          const msg = String(err && err.message ? err.message : err).toLowerCase();
-          if (msg.includes('cancel') || msg.includes('denied')) {
-            return { status: 'cancelled' };
-          }
-          return { status: 'fallback' };
-        }
-      }
-
-      // Handle Android Hardware Back Button cleanly
       function registerBackButton(handler) {
         if (!isNative || !plugins.App || typeof plugins.App.addListener !== 'function') return;
         try {
@@ -838,27 +1131,18 @@
               }
             });
           });
-        } catch (err) {
-          console.warn('Capacitor backButton listener skipped:', err);
-        }
+        } catch (_) {}
       }
 
-      return {
-        isNative,
-        syncStatusBar,
-        haptic,
-        hideSplash,
-        pickNativePhoto,
-        registerBackButton
-      };
-    })();
+      <!-- Off-screen File Input placed OUTSIDE the upload label (no click bubbling, MIUI-safe) -->
+      <input id="posterInput" type="file" accept="image/*" class="sr-only-input" />
 
-    /* =========================================================================
-       STATE & INDEXEDDB CONFIGURATION
-       ========================================================================= */
+      <form id="entryForm" class="form-stack">
+<!-- ... existing code ... */
     const DB_NAME = 'LavenderMediaTrackerDB';
     const DB_VERSION = 1;
     const STORE_NAME = 'entries';
+    const FALLBACK_STORAGE_KEY = 'lavender-tracker-entries-fallback';
 
     let db = null;
     let allEntries = [];
@@ -867,16 +1151,14 @@
     let currentSearch = '';
     let lastBackPressTime = 0;
 
-    // Modal working state
     let editingId = null;
     let selectedType = 'Movie';
     let selectedStatus = 'Watching';
-    let selectedOrientation = 'auto'; // 'auto' | 'vertical' | 'horizontal'
-    let detectedOrientation = 'vertical';
+    let selectedOrientation = 'vertical';
     let currentPosterDataUrl = '';
 
     /* =========================================================================
-       DOM REFERENCES
+       DOM ELEMENTS
        ========================================================================= */
     const rootEl = document.documentElement;
     const themeToggleBtn = document.getElementById('themeToggleBtn');
@@ -898,12 +1180,10 @@
     const entryForm = document.getElementById('entryForm');
     const titleInput = document.getElementById('titleInput');
     const dateInput = document.getElementById('dateInput');
-    const uploadZone = document.getElementById('uploadZone');
     const posterInput = document.getElementById('posterInput');
     const posterPreview = document.getElementById('posterPreview');
     const uploadPlaceholder = document.getElementById('uploadPlaceholder');
     const changePosterBadge = document.getElementById('changePosterBadge');
-    const detectedHint = document.getElementById('detectedHint');
     const orientationPills = document.getElementById('orientationPills');
     const modalTypePills = document.getElementById('modalTypePills');
     const modalStatusPills = document.getElementById('modalStatusPills');
@@ -918,59 +1198,44 @@
     const toastEl = document.getElementById('toast');
 
     /* =========================================================================
-       THEME MANAGEMENT (DARK & LIGHT MODE + CAPACITOR STATUS BAR SYNC)
+       THEME TOGGLE
        ========================================================================= */
-    const SUN_SVG = `<svg class="w-[18px] h-[18px]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path stroke-linecap="round" d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>`;
-    const MOON_SVG = `<svg class="w-[18px] h-[18px]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>`;
+    const SUN_SVG = `<svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path stroke-linecap="round" d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>`;
+    const MOON_SVG = `<svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>`;
 
     function applyTheme(theme) {
       rootEl.setAttribute('data-theme', theme);
-      try {
-        localStorage.setItem('lavender-tracker-theme', theme);
-      } catch (_) {}
+      try { localStorage.setItem('lavender-tracker-theme', theme); } catch (_) {}
       themeIcon.innerHTML = theme === 'dark' ? SUN_SVG : MOON_SVG;
       CapacitorBridge.syncStatusBar(theme);
     }
 
     function initTheme() {
       let saved = 'dark';
-      try {
-        saved = localStorage.getItem('lavender-tracker-theme') || 'dark';
-      } catch (_) {}
+      try { saved = localStorage.getItem('lavender-tracker-theme') || 'dark'; } catch (_) {}
       applyTheme(saved);
     }
 
     themeToggleBtn.addEventListener('click', () => {
-      const current = rootEl.getAttribute('data-theme') || 'dark';
-      applyTheme(current === 'dark' ? 'light' : 'dark');
-      CapacitorBridge.haptic('light');
-    });
+    function readFallbackEntries() {
+      try {
+        return JSON.parse(localStorage.getItem(FALLBACK_STORAGE_KEY) || '[]');
+      } catch (_) {
+        return [];
+      }
+    }
 
-    /* =========================================================================
-       INDEXEDDB HELPERS (OFFLINE-FIRST LOCAL STORAGE FOR CAPACITOR)
-       ========================================================================= */
-    function openDB() {
-      return new Promise((resolve, reject) => {
-        const request = indexedDB.open(DB_NAME, DB_VERSION);
-        request.onupgradeneeded = (e) => {
-          const database = e.target.result;
-          if (!database.objectStoreNames.contains(STORE_NAME)) {
-            database.createObjectStore(STORE_NAME, { keyPath: 'id' });
-          }
-        };
-        request.onsuccess = (e) => {
-          db = e.target.result;
-          resolve(db);
-        };
-        request.onerror = (e) => reject(e.target.error);
-      });
+    function writeFallbackEntries(list) {
+      try {
+        localStorage.setItem(FALLBACK_STORAGE_KEY, JSON.stringify(list));
+      } catch (_) {}
     }
 
     function dbGetAll() {
       return new Promise((resolve, reject) => {
+        if (!db) { resolve(readFallbackEntries()); return; }
         const tx = db.transaction(STORE_NAME, 'readonly');
-        const store = tx.objectStore(STORE_NAME);
-        const req = store.getAll();
+        const req = tx.objectStore(STORE_NAME).getAll();
         req.onsuccess = () => resolve(req.result || []);
         req.onerror = () => reject(req.error);
       });
@@ -978,9 +1243,15 @@
 
     function dbPut(entry) {
       return new Promise((resolve, reject) => {
+        if (!db) {
+          const list = readFallbackEntries().filter((item) => item.id !== entry.id);
+          list.push(entry);
+          writeFallbackEntries(list);
+          resolve();
+          return;
+        }
         const tx = db.transaction(STORE_NAME, 'readwrite');
-        const store = tx.objectStore(STORE_NAME);
-        const req = store.put(entry);
+        const req = tx.objectStore(STORE_NAME).put(entry);
         req.onsuccess = () => resolve();
         req.onerror = () => reject(req.error);
       });
@@ -988,16 +1259,21 @@
 
     function dbDelete(id) {
       return new Promise((resolve, reject) => {
+        if (!db) {
+          const list = readFallbackEntries().filter((item) => item.id !== id);
+          writeFallbackEntries(list);
+          resolve();
+          return;
+        }
         const tx = db.transaction(STORE_NAME, 'readwrite');
-        const store = tx.objectStore(STORE_NAME);
-        const req = store.delete(id);
+        const req = tx.objectStore(STORE_NAME).delete(id);
         req.onsuccess = () => resolve();
         req.onerror = () => reject(req.error);
       });
     }
 
     /* =========================================================================
-       UTILITIES & IMAGE PROCESSING
+       UTILITIES & MEMORY-SAFE IMAGE COMPRESSION
        ========================================================================= */
     function getTodayISO() {
       const now = new Date();
@@ -1009,102 +1285,82 @@
 
     function formatDisplayDate(isoDate) {
       if (!isoDate) return '';
-      const [y, m, d] = isoDate.split('-').map(Number);
-      const dateObj = new Date(y, m - 1, d);
-      return dateObj.toLocaleDateString('en-US', {
-        month: 'short',
-        day: 'numeric',
-        year: 'numeric'
-      });
-    }
-
-    function showToast(message) {
-      toastEl.textContent = message;
-      toastEl.classList.remove('opacity-0', 'translate-y-2');
-      toastEl.classList.add('opacity-100', 'translate-y-0');
-      clearTimeout(showToast._timer);
-      showToast._timer = setTimeout(() => {
-        toastEl.classList.add('opacity-0', 'translate-y-2');
-        toastEl.classList.remove('opacity-100', 'translate-y-0');
-      }, 2200);
-    }
-
-    function escapeHtml(str) {
-      const div = document.createElement('div');
-      div.textContent = str;
-      return div.innerHTML;
-    }
-
-    // Compress any image Data URL via Canvas and auto-detect orientation
-    function processImageDataUrl(rawDataUrl) {
-      return new Promise((resolve, reject) => {
-        const img = new Image();
-        img.onload = () => {
-          const orientation = img.naturalWidth > img.naturalHeight ? 'horizontal' : 'vertical';
-          const maxDim = 960;
-          let width = img.naturalWidth;
-          let height = img.naturalHeight;
-
-          if (width > maxDim || height > maxDim) {
-            if (width > height) {
-              height = Math.round((height * maxDim) / width);
-              width = maxDim;
-            } else {
-              width = Math.round((width * maxDim) / height);
-              height = maxDim;
-            }
-          }
-
-          const canvas = document.createElement('canvas');
-          canvas.width = width;
-          canvas.height = height;
-          const ctx = canvas.getContext('2d');
-          ctx.drawImage(img, 0, 0, width, height);
-
-          const dataUrl = canvas.toDataURL('image/jpeg', 0.84);
-          resolve({ dataUrl, orientation });
-        };
-        img.onerror = () => reject(new Error('Could not read image.'));
-        img.src = rawDataUrl;
-      });
-    }
-
+      const parts = isoDate.split('-').map(Number);
+      if (parts.length !== 3) return isoDate;
+      const dateObj = new Date(parts[0], parts[1] - 1, parts[2]);
+    // Lightweight ObjectURL -> Canvas compression with FileReader fallback for Android WebView
     function processPosterFile(file) {
       return new Promise((resolve, reject) => {
-        if (!file || !file.type.startsWith('image/')) {
+        if (!file || (file.type && !file.type.startsWith('image/'))) {
           reject(new Error('Please select a valid image file.'));
           return;
         }
-        const reader = new FileReader();
-        reader.onload = async (e) => {
-          try {
-            const result = await processImageDataUrl(e.target.result);
-            resolve(result);
-          } catch (err) {
-            reject(err);
-          }
+
+        const compressFromSrc = (src, onFail, cleanup) => {
+          const img = new Image();
+          img.onload = () => {
+            try {
+              const maxDim = 720;
+              let width = img.naturalWidth;
+              let height = img.naturalHeight;
+
+              if (width > maxDim || height > maxDim) {
+                if (width > height) {
+                  height = Math.round((height * maxDim) / width);
+                  width = maxDim;
+                } else {
+                  width = Math.round((width * maxDim) / height);
+                  height = maxDim;
+                }
+              }
+
+              const canvas = document.createElement('canvas');
+              canvas.width = width;
+              canvas.height = height;
+              const ctx = canvas.getContext('2d');
+              ctx.drawImage(img, 0, 0, width, height);
+
+              const dataUrl = canvas.toDataURL('image/jpeg', 0.8);
+              if (cleanup) cleanup();
+              resolve({ dataUrl });
+            } catch (_) {
+              if (cleanup) cleanup();
+              onFail();
+            }
+          };
+          img.onerror = () => {
+            if (cleanup) cleanup();
+            onFail();
+          };
+          img.src = src;
         };
-        reader.onerror = () => reject(new Error('Failed to load file.'));
-        reader.readAsDataURL(file);
+
+        const tryFileReader = () => {
+          const reader = new FileReader();
+          reader.onload = (ev) => {
+            compressFromSrc(ev.target.result, () => reject(new Error('Could not process image.')));
+          };
+          reader.onerror = () => reject(new Error('Could not load image.'));
+          reader.readAsDataURL(file);
+        };
+
+        try {
+          const objectUrl = URL.createObjectURL(file);
+          compressFromSrc(objectUrl, tryFileReader, () => URL.revokeObjectURL(objectUrl));
+        } catch (_) {
+          tryFileReader();
+        }
       });
     }
 
     /* =========================================================================
-       RENDERING CARDS & COUNTS
+       RENDERING
        ========================================================================= */
     function updateCounts() {
-      const counts = {
-        All: allEntries.length,
-        Watching: 0,
-        Dropped: 0,
-        Completed: 0
-      };
+      const counts = { All: allEntries.length, Watching: 0, Dropped: 0, Completed: 0 };
       allEntries.forEach((item) => {
-        if (counts[item.status] !== undefined) {
-          counts[item.status]++;
-        }
+        if (counts[item.status] !== undefined) counts[item.status]++;
       });
-
       trackedCountEl.textContent = counts.All;
       document.getElementById('count-All').textContent = counts.All;
       document.getElementById('count-Watching').textContent = counts.Watching;
@@ -1113,9 +1369,9 @@
     }
 
     function getStatusDotClass(status) {
-      if (status === 'Watching') return 'bg-emerald-400';
-      if (status === 'Dropped') return 'bg-rose-400';
-      return 'bg-purple-300'; // Completed
+      if (status === 'Watching') return 'dot-watching';
+      if (status === 'Dropped') return 'dot-dropped';
+      return 'dot-completed';
     }
 
     function renderGrid() {
@@ -1125,9 +1381,7 @@
         .filter((item) => {
           const matchesStatus = currentStatusFilter === 'All' || item.status === currentStatusFilter;
           const matchesType = currentTypeFilter === 'All Types' || item.type === currentTypeFilter;
-          const matchesSearch =
-            !currentSearch ||
-            item.title.toLowerCase().includes(currentSearch.toLowerCase());
+          const matchesSearch = !currentSearch || item.title.toLowerCase().includes(currentSearch.toLowerCase());
           return matchesStatus && matchesType && matchesSearch;
         })
         .sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
@@ -1136,7 +1390,6 @@
 
       if (filtered.length === 0) {
         emptyState.classList.remove('hidden');
-        emptyState.classList.add('flex');
         if (allEntries.length === 0) {
           emptyTitle.textContent = 'No titles tracked yet';
           emptySubtitle.textContent = 'Tap the + button below to add your first movie, anime, or series.';
@@ -1148,55 +1401,47 @@
       }
 
       emptyState.classList.add('hidden');
-      emptyState.classList.remove('flex');
 
       filtered.forEach((item) => {
         const orientation =
-          item.orientationOverride && item.orientationOverride !== 'auto'
-            ? item.orientationOverride
-            : item.detectedOrientation || 'vertical';
+          item.orientation === 'horizontal' ||
+          item.orientationOverride === 'horizontal' ||
+          (item.orientationOverride === 'auto' && item.detectedOrientation === 'horizontal')
+            ? 'horizontal'
+            : 'vertical';
 
         const card = document.createElement('article');
         card.className = `media-card ${orientation}`;
         card.setAttribute('role', 'button');
         card.setAttribute('tabindex', '0');
-        card.setAttribute('aria-label', `Edit ${item.title}`);
 
         const dotClass = getStatusDotClass(item.status);
         const formattedDate = formatDisplayDate(item.startedDate);
 
-        // Clean preview card: NO delete/trash/bin icon on the card
+        // Clean card preview: NO delete icon
         card.innerHTML = `
           ${
             item.poster
               ? `<img src="${item.poster}" alt="${escapeHtml(item.title)}" loading="lazy" />`
-              : `<div class="w-full h-full flex items-center justify-center bg-gradient-to-br from-[#2d2547] to-[#1b162c] text-purple-300/40">
-                   <svg class="w-12 h-12" fill="none" stroke="currentColor" stroke-width="1.4" viewBox="0 0 24 24">
+              : `<div class="card-placeholder">
+                   <svg width="44" height="44" fill="none" stroke="currentColor" stroke-width="1.4" viewBox="0 0 24 24">
                      <rect x="2" y="4" width="20" height="16" rx="3" />
                      <path stroke-linecap="round" stroke-linejoin="round" d="M10 9l5 3-5 3V9z" />
                    </svg>
                  </div>`
           }
           <div class="card-gradient"></div>
-
-          <!-- Top Badges Row -->
-          <div class="absolute top-2.5 left-2.5 right-2.5 flex items-center justify-between gap-2 pointer-events-none">
-            <span class="status-badge px-2.5 py-1 rounded-full text-[11px] font-medium flex items-center gap-1.5">
-              <span class="w-1.5 h-1.5 rounded-full ${dotClass}"></span>
+          <div class="card-top-badges">
+            <span class="status-badge">
+              <span class="status-dot ${dotClass}"></span>
               <span>${escapeHtml(item.status)}</span>
             </span>
-            <span class="type-badge px-2.5 py-1 rounded-full text-[10px] font-semibold uppercase">
-              ${escapeHtml(item.type)}
-            </span>
+            <span class="type-badge">${escapeHtml(item.type)}</span>
           </div>
-
-          <!-- Bottom Title & Date -->
-          <div class="absolute bottom-3 left-3 right-3 pointer-events-none">
-            <h3 class="text-white font-bold text-sm sm:text-[15px] leading-snug line-clamp-2 drop-shadow-sm">
-              ${escapeHtml(item.title)}
-            </h3>
-            <div class="flex items-center gap-1.5 mt-1 text-white/75 text-[11px]">
-              <svg class="w-3.5 h-3.5 shrink-0 opacity-80" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+          <div class="card-bottom-info">
+            <h3 class="card-title">${escapeHtml(item.title)}</h3>
+            <div class="card-date">
+              <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
                 <rect x="3" y="4" width="18" height="18" rx="2" />
                 <path stroke-linecap="round" d="M16 2v4M8 2v4M3 10h18" />
               </svg>
@@ -1221,7 +1466,7 @@
     }
 
     /* =========================================================================
-       MODAL LOGIC (ADD & EDIT)
+       MODAL CONTROLS
        ========================================================================= */
     function setActivePill(container, attr, value) {
       container.querySelectorAll('button').forEach((btn) => {
@@ -1257,19 +1502,17 @@
       dateInput.value = getTodayISO();
       selectedType = 'Movie';
       selectedStatus = 'Watching';
-      selectedOrientation = 'auto';
-      detectedOrientation = 'vertical';
+      selectedOrientation = 'vertical';
       currentPosterDataUrl = '';
       posterInput.value = '';
 
       setActivePill(modalTypePills, 'data-value', selectedType);
       setActivePill(modalStatusPills, 'data-value', selectedStatus);
       setActivePill(orientationPills, 'data-orientation', selectedOrientation);
-      detectedHint.textContent = 'Auto-detect';
       updatePosterPreviewUI('');
 
       formError.classList.add('hidden');
-      deleteSection.classList.add('hidden'); // Never show Delete in Add mode
+      deleteSection.classList.add('hidden');
       resetDeleteConfirmation();
 
       entryModal.classList.add('open');
@@ -1285,19 +1528,22 @@
       dateInput.value = item.startedDate || getTodayISO();
       selectedType = item.type || 'Movie';
       selectedStatus = item.status || 'Watching';
-      selectedOrientation = item.orientationOverride || 'auto';
-      detectedOrientation = item.detectedOrientation || 'vertical';
+      selectedOrientation =
+        item.orientation === 'horizontal' ||
+        item.orientationOverride === 'horizontal' ||
+        (item.orientationOverride === 'auto' && item.detectedOrientation === 'horizontal')
+          ? 'horizontal'
+          : 'vertical';
       currentPosterDataUrl = item.poster || '';
       posterInput.value = '';
 
       setActivePill(modalTypePills, 'data-value', selectedType);
       setActivePill(modalStatusPills, 'data-value', selectedStatus);
       setActivePill(orientationPills, 'data-orientation', selectedOrientation);
-      detectedHint.textContent = `Detected: ${detectedOrientation === 'horizontal' ? 'Horizontal 16:9' : 'Vertical 2:3'}`;
       updatePosterPreviewUI(currentPosterDataUrl);
 
       formError.classList.add('hidden');
-      deleteSection.classList.remove('hidden'); // Delete ONLY appears inside Edit modal
+      deleteSection.classList.remove('hidden');
       resetDeleteConfirmation();
 
       entryModal.classList.add('open');
@@ -1322,7 +1568,6 @@
       searchInput.value = '';
       currentSearch = '';
       clearSearchBtn.classList.add('hidden');
-      searchInput.focus();
       renderGrid();
     });
 
@@ -1380,64 +1625,25 @@
       setActivePill(orientationPills, 'data-orientation', selectedOrientation);
     });
 
-    // Poster Upload: Uses Native Capacitor Gallery if available, else Web File Picker
-    uploadZone.addEventListener('click', async () => {
-      const nativeResult = await CapacitorBridge.pickNativePhoto();
-      if (nativeResult.status === 'picked') {
-        await handleDataUrlSelection(nativeResult.dataUrl);
-      } else if (nativeResult.status === 'fallback') {
-        posterInput.click();
-      }
-    });
-
-    uploadZone.addEventListener('dragover', (e) => {
-      e.preventDefault();
-      uploadZone.classList.add('dragover');
-    });
-    uploadZone.addEventListener('dragleave', () => {
-      uploadZone.classList.remove('dragover');
-    });
-    uploadZone.addEventListener('drop', async (e) => {
-      e.preventDefault();
-      uploadZone.classList.remove('dragover');
-      const file = e.dataTransfer.files[0];
-      if (file) await handleFileSelection(file);
-    });
-
+    // Safe File Selection (triggered natively via <label for="posterInput">)
     posterInput.addEventListener('change', async (e) => {
-      const file = e.target.files[0];
-      if (file) await handleFileSelection(file);
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      try {
+        formError.classList.add('hidden');
+        const { dataUrl } = await processPosterFile(file);
+        currentPosterDataUrl = dataUrl;
+        updatePosterPreviewUI(dataUrl);
+      } catch (err) {
+        formError.textContent = err.message || 'Could not load image.';
+        formError.classList.remove('hidden');
+      } finally {
+        // Reset input value so re-selecting the same image works cleanly
+        posterInput.value = '';
+      }
     });
 
-    async function handleDataUrlSelection(rawDataUrl) {
-      try {
-        formError.classList.add('hidden');
-        const { dataUrl, orientation } = await processImageDataUrl(rawDataUrl);
-        currentPosterDataUrl = dataUrl;
-        detectedOrientation = orientation;
-        detectedHint.textContent = `Detected: ${orientation === 'horizontal' ? 'Horizontal 16:9' : 'Vertical 2:3'}`;
-        updatePosterPreviewUI(dataUrl);
-      } catch (err) {
-        formError.textContent = err.message;
-        formError.classList.remove('hidden');
-      }
-    }
-
-    async function handleFileSelection(file) {
-      try {
-        formError.classList.add('hidden');
-        const { dataUrl, orientation } = await processPosterFile(file);
-        currentPosterDataUrl = dataUrl;
-        detectedOrientation = orientation;
-        detectedHint.textContent = `Detected: ${orientation === 'horizontal' ? 'Horizontal 16:9' : 'Vertical 2:3'}`;
-        updatePosterPreviewUI(dataUrl);
-      } catch (err) {
-        formError.textContent = err.message;
-        formError.classList.remove('hidden');
-      }
-    }
-
-    // Form Submit (Add or Save Changes)
+    // Save Entry
     entryForm.addEventListener('submit', async (e) => {
       e.preventDefault();
       const title = titleInput.value.trim();
@@ -1455,7 +1661,7 @@
         status: selectedStatus,
         startedDate: dateInput.value || getTodayISO(),
         poster: currentPosterDataUrl,
-        detectedOrientation,
+        orientation: selectedOrientation,
         orientationOverride: selectedOrientation,
         createdAt: existing ? existing.createdAt : Date.now()
       };
@@ -1473,7 +1679,7 @@
       }
     });
 
-    // Two-Step Delete (Inside Edit Modal Only)
+    // Delete Inside Edit Modal Only
     deleteTriggerBtn.addEventListener('click', () => {
       CapacitorBridge.haptic('light');
       deleteTriggerBtn.classList.add('hidden');
@@ -1497,7 +1703,7 @@
       }
     });
 
-    // Android Hardware Back Button Handling in Capacitor
+    // Android Hardware Back Button
     CapacitorBridge.registerBackButton((_info, exitApp) => {
       if (entryModal.classList.contains('open')) {
         closeModal();
@@ -1532,27 +1738,16 @@
        ========================================================================= */
     async function initApp() {
       initTheme();
-
-      // Request persistent storage so mobile WebViews do not evict posters
-      if (navigator.storage && typeof navigator.storage.persist === 'function') {
-        try {
-          await navigator.storage.persist();
-        } catch (_) {}
-      }
-
       try {
         await openDB();
         allEntries = await dbGetAll();
-        renderGrid();
       } catch (err) {
-        console.error('IndexedDB initialization error:', err);
-        renderGrid();
-      } finally {
-        CapacitorBridge.hideSplash();
+        console.error('Storage init error:', err);
       }
+      renderGrid();
     }
 
-    window.addEventListener('DOMContentLoaded', initApp);
+    initApp();
   </script>
 </body>
 </html>
